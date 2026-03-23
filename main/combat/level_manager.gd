@@ -20,14 +20,24 @@ func _ready() -> void:
 
 func start_level() -> void:
     # TODO: Add loading screen
-    var _scenario_data = {"ai_spawn_points": _setup_spawn_points(10)}
-    battle_manager.initialize(astar_grid)
+    var _scenario_data = {
+        "ai_spawn_points": _get_local_from_map(
+            objectives_layer.get_objectives()["bases"].used_tiles[1]
+        )
+    }
     battle_manager.start_combat(_scenario_data)
 
 func end_level(is_victory: bool) -> void:
     var _rewards = calculate_rewards(is_victory)
     print(_rewards)
     queue_free()
+
+func calculate_rewards(victory: bool) -> Dictionary:
+    if not victory:
+        return {"gold": 0, "experience": 0}
+
+    var base_gold = (game_node.difficulty + 1) * 100
+    return {"gold": ceili(base_gold),"experience": ceili(base_gold * 0.5)}
 
 func _setup_map() -> void:
     objectives_layer.generate_map(map_width, map_height)
@@ -51,26 +61,10 @@ func _setup_astar() -> AStarGrid2D:
         astar_grid.set_point_solid(cell)
     return astar_grid
 
-func _setup_spawn_points(
-    max_points: int,
-) -> Array[Vector2]:
-    # TODO: Get directions, (TOP-LEFT, etc)
-    var battle_map: Array[Vector2i] = battle_layer.get_used_cells()
-    var spawn_points: Array[Vector2] = []
-    var _current_points: int = 0
-    for i in battle_map.size():
-        if _current_points >= max_points:
-            break
-        var point = battle_map[i]
-        if astar_grid.is_point_solid(point):
-            continue
-        spawn_points.append(battle_layer.map_to_local(point))
-        _current_points += 1
-    return spawn_points
-
-func calculate_rewards(victory: bool) -> Dictionary:
-    if not victory:
-        return {"gold": 0, "experience": 0}
-
-    var base_gold = (game_node.difficulty + 1) * 100
-    return {"gold": ceili(base_gold),"experience": ceili(base_gold * 0.5)}
+func _get_local_from_map(positions: Array[Vector2i]):
+    var _local_pos = []
+    for pos in positions:
+        _local_pos.append(battle_layer.map_to_local(pos))
+    return _local_pos
+    
+    

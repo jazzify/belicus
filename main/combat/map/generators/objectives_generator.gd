@@ -5,6 +5,7 @@ const DEFAULT_PATH_COUNT: int = 6
 
 var bases: Dictionary[String, Array] = {
     "positions": [],
+    "used_tiles": [],
     "paths": []
 }
 
@@ -30,3 +31,13 @@ func _generate_bases(map_width: int, map_height: int, path_count: int) -> void:
     set_cell(pair[1], 0, Vector2i(0, 0))
     bases.positions = pair
     bases.paths = paths
+    bases.used_tiles = [_set_used_tiles(pair[0]), _set_used_tiles(pair[1])]
+
+func _set_used_tiles(pos: Vector2i) -> Array[Vector2i]:
+    var _used_tiles: Array[Vector2i] = []
+    for dx in range(BASE_SIZE.x):
+        for dy in range(BASE_SIZE.y):
+            _used_tiles.append(
+                Vector2i(int(pos.x) + dx, int(pos.y) + dy)
+            )
+    return _used_tiles

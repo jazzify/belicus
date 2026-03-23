@@ -15,39 +15,40 @@ func generate_map(
     map_height: int,
     objectives: Dictionary
 ) -> void:
-    var noise_data: Dictionary = NoiseMapGenerator.new(
+    var _noise_data: Dictionary = NoiseMapGenerator.new(
         NOISE_TYPE,
         NOISE_FREQUENCY,
         NOISE_FRACTAL,
         NOISE_FRACTAL_OCTAVES,
         NOISE_FRACTAL_LACUNARITY
     ).generate_noise_data(map_width, map_height)
-    var occupied_cells: Dictionary = _collect_occupied_cells(objectives)
-    var terrain_coords: Array[Vector2i] = _filter_terrain_coords(
-        noise_data,
-        occupied_cells
+    var _occupied_cells: Dictionary = _collect_occupied_cells(objectives)
+    var _obstacles: Array[Vector2i] = _populate(
+        _noise_data,
+        _occupied_cells
     )
-    set_cells_terrain_connect(terrain_coords, 0, false)
+    set_cells_terrain_connect(_obstacles, 0, false)
 
 func _collect_occupied_cells(objectives: Dictionary) -> Dictionary:
     var occupied := {}
     for objective in objectives.values():
-        _mark_positions(objective.get("positions", []), occupied)
-        _mark_paths(objective.get("paths", []), occupied)
+        var _all_tiles = []
+        for tiles in objective.used_tiles:
+            _all_tiles += tiles
+        _mark_used_tiles(_all_tiles, occupied)
+        _mark_used_tiles_nested(objective.paths, occupied)
     return occupied
 
-func _mark_positions(positions: Array, occupied: Dictionary) -> void:
-    for pos in positions:
-        for dx in range(BASE_SIZE_TILES.x):
-            for dy in range(BASE_SIZE_TILES.y):
-                occupied[Vector2i(int(pos.x) + dx, int(pos.y) + dy)] = true
+func _mark_used_tiles(used_tiles: Array, occupied: Dictionary) -> void:
+    for tile in used_tiles:
+        occupied[Vector2i(tile)] = true
 
-func _mark_paths(paths: Array, occupied: Dictionary) -> void:
-    for path in paths:
-        for cell in path:
-            occupied[Vector2i(cell)] = true
+func _mark_used_tiles_nested(container: Array, occupied: Dictionary) -> void:
+    for element in container:
+        for tile in element:
+            occupied[Vector2i(tile)] = true
 
-func _filter_terrain_coords(
+func _populate(
     noise_data: Dictionary,
     occupied_cells: Dictionary
 ) -> Array[Vector2i]:
