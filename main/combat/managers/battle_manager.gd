@@ -5,13 +5,17 @@ class_name BattleManager extends Node2D
 
 const SQUAD_SIZE: int = 9
 
-var spawner: BattleSpawner = BattleSpawner.new()
-
 func _ready() -> void:
     EventBus.unit_spawn_requested.connect(_on_unit_spawn_requested)
     _clear_units()
 
-func start_combat(scenario_data: Dictionary) -> void:
+func start_battle(
+    scenario_data: Dictionary,
+    astar_grid: AStarGrid2D
+) -> void:
+    var spawner: BattleSpawner = BattleSpawner.new(
+        astar_grid
+    )
     spawner.spawn_units(
         SQUAD_SIZE,
         BattleSpawner.UnitGroup.AI,

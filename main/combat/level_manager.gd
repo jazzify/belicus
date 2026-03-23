@@ -10,22 +10,20 @@ class_name LevelManager extends Node2D
 # Managers
 @onready var battle_manager: BattleManager = $BattleManager
 
-var astar_grid: AStarGrid2D = AStarGrid2D.new()
-
 func _ready() -> void:
     EventBus.combat_ended.connect(end_level)
     _setup_map()
-    _setup_astar()
-    start_level()
+    var astar_grid = _setup_astar()
+    start_level(astar_grid)
 
-func start_level() -> void:
+func start_level(astar_grid: AStarGrid2D) -> void:
     # TODO: Add loading screen
     var _scenario_data = {
         "ai_spawn_points": _get_local_from_map(
             objectives_layer.get_objectives()["bases"].used_tiles[1]
         )
     }
-    battle_manager.start_combat(_scenario_data)
+    battle_manager.start_battle(_scenario_data, astar_grid)
 
 func end_level(is_victory: bool) -> void:
     var _rewards = calculate_rewards(is_victory)
@@ -49,22 +47,26 @@ func _setup_map() -> void:
     )
 
 func _setup_astar() -> AStarGrid2D:
-    var _tile_size: Vector2 = Vector2(GameState.settings.TILE_SIZE, GameState.settings.TILE_SIZE)
-    astar_grid.region = battle_layer.get_used_rect()
-    astar_grid.cell_size = _tile_size
-    astar_grid.offset = Vector2(_tile_size.x / 2.0, _tile_size.y / 2.0)
-    astar_grid.default_estimate_heuristic = AStarGrid2D.HEURISTIC_CHEBYSHEV
-    astar_grid.default_compute_heuristic = AStarGrid2D.HEURISTIC_CHEBYSHEV
-    astar_grid.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
-    astar_grid.update()
-    for cell in obstacles_layer.get_used_cells():
-        astar_grid.set_point_solid(cell)
-    return astar_grid
+    var _tile_size: Vector2 = Vector2(
+        GameState.settings.TILE_SIZE,
+        GameState.settings.TILE_SIZE
+    )
+    var _astar_grid: AStarGrid2D = AStarGrid2D.new()
+    _astar_grid.region = battle_layer.get_used_rect()
+    _astar_grid.cell_size = _tile_size
+    _astar_grid.offset = Vector2(_tile_size.x / 2.0, _tile_size.y / 2.0)
+    _astar_grid.default_estimate_heuristic = AStarGrid2D.HEURISTIC_CHEBYSHEV
+    _astar_grid.default_compute_heuristic = AStarGrid2D.HEURISTIC_CHEBYSHEV
+    _astar_grid.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
+    _astar_grid.update()
+    for _cell in obstacles_layer.get_used_cells():
+        _astar_grid.set_point_solid(_cell)
+    return _astar_grid
 
 func _get_local_from_map(positions: Array[Vector2i]):
     var _local_pos = []
-    for pos in positions:
-        _local_pos.append(battle_layer.map_to_local(pos))
+    for _pos in positions:
+        _local_pos.append(battle_layer.map_to_local(_pos))
     return _local_pos
     
     

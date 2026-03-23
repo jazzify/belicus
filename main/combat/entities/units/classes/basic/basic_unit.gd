@@ -1,2 +1,1 @@
-class_name BasicUnit
-extends Unit
+class_name BasicUnit extends Unit
