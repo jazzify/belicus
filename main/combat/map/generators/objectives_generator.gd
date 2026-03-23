@@ -1,7 +1,6 @@
 class_name ObjectivesGenerator extends MapLayerGenerator
 
 const BASE_SIZE: Vector2i = Vector2i(4, 4)
-const TILE_SIZE: int = 16
 const DEFAULT_PATH_COUNT: int = 6
 
 var bases: Dictionary[String, Array] = {

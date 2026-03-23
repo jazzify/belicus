@@ -1,15 +1,15 @@
 class_name LevelManager extends Node2D
 
 @export var game_node: GameNode
-
 # Map
+@onready var map_width: int = GameState.settings.tile_map_size.x
+@onready var map_height: int = GameState.settings.tile_map_size.y
 @onready var battle_layer: MapLayerGenerator = $Maps/BattleMap
 @onready var objectives_layer: ObjectivesGenerator = $Maps/Objectives
 @onready var obstacles_layer: ObstaclesGenerator = $Maps/Obstacles
 # Managers
 @onready var battle_manager: BattleManager = $BattleManager
 
-const TILE_SIZE: int = 16
 var astar_grid: AStarGrid2D = AStarGrid2D.new()
 
 func _ready() -> void:
@@ -30,9 +30,6 @@ func end_level(is_victory: bool) -> void:
     queue_free()
 
 func _setup_map() -> void:
-    var viewport: Rect2 = get_viewport_rect()
-    var map_width: int = ceili(viewport.size.x / TILE_SIZE)
-    var map_height: int = ceili(viewport.size.y / TILE_SIZE)
     objectives_layer.generate_map(map_width, map_height)
     battle_layer.generate_map(map_width, map_height)
     obstacles_layer.generate_map(
@@ -42,9 +39,10 @@ func _setup_map() -> void:
     )
 
 func _setup_astar() -> AStarGrid2D:
+    var _tile_size: Vector2 = Vector2(GameState.settings.TILE_SIZE, GameState.settings.TILE_SIZE)
     astar_grid.region = battle_layer.get_used_rect()
-    astar_grid.cell_size = Vector2(TILE_SIZE, TILE_SIZE)
-    astar_grid.offset = Vector2(8,8)
+    astar_grid.cell_size = _tile_size
+    astar_grid.offset = Vector2(_tile_size.x / 2.0, _tile_size.y / 2.0)
     astar_grid.default_estimate_heuristic = AStarGrid2D.HEURISTIC_CHEBYSHEV
     astar_grid.default_compute_heuristic = AStarGrid2D.HEURISTIC_CHEBYSHEV
     astar_grid.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
