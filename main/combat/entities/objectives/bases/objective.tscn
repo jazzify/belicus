@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://bgsaimgcw8soc"]
+
+[ext_resource type="Texture2D" uid="uid://bwk0q14d4bm1f" path="res://local/icon.svg" id="1_b6446"]
+
+[node name="Objective" type="Node2D" unique_id=2144398922]
+
+[node name="Icon" type="Sprite2D" parent="." unique_id=1043742965]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_b6446")
+centered = false
+offset = Vector2(-16, -16)

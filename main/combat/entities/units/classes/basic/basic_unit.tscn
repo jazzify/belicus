@@ -1,0 +1,107 @@
+[gd_scene format=3 uid="uid://drwcmnjxonecx"]
+
+[ext_resource type="Script" uid="uid://dt36xopeef5cm" path="res://main/combat/entities/units/classes/basic/basic_unit.gd" id="1_uruqt"]
+[ext_resource type="Script" uid="uid://d0tcjyunjo5sc" path="res://main/combat/entities/units/base/components/unit_stats.gd" id="2_mnxoh"]
+[ext_resource type="Script" uid="uid://sea5ls5do1ya" path="res://main/combat/entities/units/base/components/unit_inventory.gd" id="3_8d5xr"]
+[ext_resource type="Script" uid="uid://bx5ysigfanvx3" path="res://main/combat/entities/units/base/components/unit_movement.gd" id="4_5d70b"]
+[ext_resource type="Texture2D" uid="uid://3il1fasvibj5" path="res://main/assets/units/movement/idle_run.png" id="4_44lps"]
+
+[sub_resource type="Resource" id="Resource_5x7xr"]
+script = ExtResource("2_mnxoh")
+gold_cost = 10
+metadata/_custom_type_script = "uid://d0tcjyunjo5sc"
+
+[sub_resource type="Resource" id="Resource_t81gs"]
+script = ExtResource("3_8d5xr")
+metadata/_custom_type_script = "uid://sea5ls5do1ya"
+
+[sub_resource type="Resource" id="Resource_q61di"]
+script = ExtResource("4_5d70b")
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_gt8jb"]
+radius = 5.0990195
+
+[sub_resource type="Animation" id="Animation_ibbkj"]
+resource_name = "die_right"
+length = 0.7
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [48, 49, 50, 51, 52, 53, 54]
+}
+
+[sub_resource type="Animation" id="Animation_ruro2"]
+resource_name = "idle"
+length = 0.5
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [96, 97, 98, 99, 100]
+}
+
+[sub_resource type="Animation" id="Animation_gic7v"]
+resource_name = "run"
+length = 0.8
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [80, 81, 82, 83, 84, 85, 86, 87]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_tb304"]
+_data = {
+&"die_right": SubResource("Animation_ibbkj"),
+&"idle_down": SubResource("Animation_ruro2"),
+&"run_right": SubResource("Animation_gic7v")
+}
+
+[node name="BasicUnit" type="CharacterBody2D" unique_id=229662414 node_paths=PackedStringArray("sprite", "animation_player", "collision_shape")]
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("1_uruqt")
+stats = SubResource("Resource_5x7xr")
+inventory = SubResource("Resource_t81gs")
+movement = SubResource("Resource_q61di")
+sprite = NodePath("Sprite2D")
+animation_player = NodePath("AnimationPlayer")
+collision_shape = NodePath("CollisionShape2D")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=885416583]
+position = Vector2(0, -5)
+texture = ExtResource("4_44lps")
+hframes = 8
+vframes = 16
+frame = 96
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1933576028]
+shape = SubResource("CircleShape2D_gt8jb")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=724936787]
+libraries/ = SubResource("AnimationLibrary_tb304")
+autoplay = &"idle_down"
