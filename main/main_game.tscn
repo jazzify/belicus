@@ -429,14 +429,13 @@ terrain_set_0/terrain_0/name = "Dirt"
 terrain_set_0/terrain_0/color = Color(0.747342, 0, 0.1687634, 1)
 sources/0 = SubResource("TileSetAtlasSource_hx2gk")
 
-[node name="GameController" type="Node2D" unique_id=448572244]
+[node name="MapController" type="Node2D" unique_id=8789281]
 script = ExtResource("1_s1cj2")
+metadata/_custom_type_script = "uid://bruxv8b7d3245"
 
-[node name="GameCamera" type="Camera2D" parent="." unique_id=315115410]
-limit_left = 0
-limit_top = 0
-limit_smoothed = true
+[node name="GameCamera" type="Camera2D" parent="." unique_id=196786035]
 script = ExtResource("1_camera")
+metadata/_custom_type_script = "uid://dgv4ir6eqfrg0"
 
 [node name="TacticManager" type="Node2D" parent="." unique_id=1120304616]
 script = ExtResource("3_dpe3l")
@@ -453,8 +452,9 @@ script = ExtResource("9_kcb7r")
 
 [node name="NodesContainer" type="Node2D" parent="TacticManager" unique_id=1435584218]
 
-[node name="TacticalUIManager" type="CanvasLayer" parent="TacticManager" unique_id=1127276864]
+[node name="TacticalUIManager" type="CanvasLayer" parent="TacticManager" unique_id=686930118]
 script = ExtResource("4_ykneo")
+metadata/_custom_type_script = "uid://b5bf7egss1pwa"
 
 [node name="ResourcePanel" type="PanelContainer" parent="TacticManager/TacticalUIManager" unique_id=1213518819]
 anchors_preset = 1

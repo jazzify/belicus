@@ -1,5 +1,4 @@
-class_name GameCamera
-extends Camera2D
+class_name GameCamera extends Camera2D
 
 enum Mode { TACTICAL, COMBAT }
 

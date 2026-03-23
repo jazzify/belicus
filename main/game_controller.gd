@@ -1,5 +1,4 @@
-class_name MapController
-extends Node2D
+class_name MapController extends Node2D
 
 var level_manager_scene: PackedScene = preload("res://main/combat/level_manager.tscn")
 
