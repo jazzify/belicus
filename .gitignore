@@ -1,0 +1,28 @@
+# Dev
+local/
+
+# Godot 4+ specific ignores
+.godot/
+.nomedia
+
+# Godot-specific ignores
+.import/
+export.cfg
+export_credentials.cfg
+*.tmp
+
+# Imported translations (automatically generated from CSV files)
+*.translation
+
+# System/tool-specific ignores
+.directory
+.DS_Store
+*~
+*.blend1
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Editors
+.vscode
+.idea/
