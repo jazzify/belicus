@@ -7,8 +7,8 @@
 [ext_resource type="Shader" uid="uid://c25rnxqrmekdx" path="res://main/tactical/shaders/water_shader.gdshader" id="5_dpe3l"]
 [ext_resource type="TileSet" uid="uid://dcat3u3g55gm7" path="res://main/common/resources/water_layer_tileset.tres" id="5_qe0c3"]
 [ext_resource type="Texture2D" uid="uid://dp64upvdbp5ov" path="res://main/assets/tilemaps/TerrainMap.png" id="7_qfs72"]
-[ext_resource type="Script" uid="uid://b2naqvroj1qwv" path="res://main/tactical/map/water_map.gd" id="8_1075v"]
-[ext_resource type="Script" uid="uid://qs6qhqtwmt6x" path="res://main/tactical/map/terrain_map.gd" id="9_kcb7r"]
+[ext_resource type="Script" uid="uid://b2naqvroj1qwv" path="res://main/tactical/maps/water_map.gd" id="8_1075v"]
+[ext_resource type="Script" uid="uid://qs6qhqtwmt6x" path="res://main/tactical/maps/terrain_map.gd" id="9_kcb7r"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_i5s3y"]
 noise_type = 2
