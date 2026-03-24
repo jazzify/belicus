@@ -4,7 +4,8 @@ class_name LevelManager extends Node2D
 # Map
 @onready var map_width: int = GameState.settings.tile_map_size.x
 @onready var map_height: int = GameState.settings.tile_map_size.y
-@onready var battle_layer: MapLayerGenerator = $Maps/BattleMap
+@onready var water_layer: WaterMapLayer = $Maps/Water
+@onready var base_layer: MapLayerGenerator = $Maps/Base
 @onready var objectives_layer: ObjectivesGenerator = $Maps/Objectives
 @onready var obstacles_layer: ObstaclesGenerator = $Maps/Obstacles
 # Managers
@@ -13,8 +14,7 @@ class_name LevelManager extends Node2D
 func _ready() -> void:
     EventBus.combat_ended.connect(end_level)
     _setup_map()
-    var astar_grid = _setup_astar()
-    start_level(astar_grid)
+    start_level(_setup_astar())
 
 func start_level(astar_grid: AStarGrid2D) -> void:
     # TODO: Add loading screen
@@ -38,8 +38,9 @@ func calculate_rewards(victory: bool) -> Dictionary:
     return {"gold": ceili(base_gold),"experience": ceili(base_gold * 0.5)}
 
 func _setup_map() -> void:
+    water_layer.generate_map(map_width*3, map_height*4)
     objectives_layer.generate_map(map_width, map_height)
-    battle_layer.generate_map(map_width, map_height)
+    base_layer.generate_map(map_width, map_height)
     obstacles_layer.generate_map(
         map_width,
         map_height,
@@ -52,7 +53,7 @@ func _setup_astar() -> AStarGrid2D:
         GameState.settings.TILE_SIZE
     )
     var _astar_grid: AStarGrid2D = AStarGrid2D.new()
-    _astar_grid.region = battle_layer.get_used_rect()
+    _astar_grid.region = base_layer.get_used_rect()
     _astar_grid.cell_size = _tile_size
     _astar_grid.offset = Vector2(_tile_size.x / 2.0, _tile_size.y / 2.0)
     _astar_grid.default_estimate_heuristic = AStarGrid2D.HEURISTIC_CHEBYSHEV
@@ -66,7 +67,7 @@ func _setup_astar() -> AStarGrid2D:
 func _get_local_from_map(positions: Array[Vector2i]):
     var _local_pos = []
     for _pos in positions:
-        _local_pos.append(battle_layer.map_to_local(_pos))
+        _local_pos.append(base_layer.map_to_local(_pos))
     return _local_pos
     
     

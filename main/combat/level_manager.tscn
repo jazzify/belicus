@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://7r01006355cy"]
 
 [ext_resource type="Script" uid="uid://bponlaoxdh3ei" path="res://main/combat/level_manager.gd" id="1_qb3jt"]
+[ext_resource type="Script" uid="uid://b2naqvroj1qwv" path="res://main/tactical/map/water_map.gd" id="2_1kgkb"]
+[ext_resource type="TileSet" uid="uid://dcat3u3g55gm7" path="res://main/common/resources/water_layer_tileset.tres" id="2_3wgvo"]
 [ext_resource type="Script" uid="uid://bsbh8g1xb0g52" path="res://main/combat/map/generators/objectives_generator.gd" id="2_squ3h"]
 [ext_resource type="Texture2D" uid="uid://dp64upvdbp5ov" path="res://main/assets/tilemaps/TerrainMap.png" id="3_sk6b8"]
 [ext_resource type="Script" uid="uid://dk44xidmasblc" path="res://main/combat/map/generators/terrain_generator.gd" id="4_1kgkb"]
@@ -563,7 +565,13 @@ metadata/_custom_type_script = "uid://bponlaoxdh3ei"
 
 [node name="Maps" type="Node2D" parent="." unique_id=1323422228]
 
-[node name="BattleMap" type="TileMapLayer" parent="Maps" unique_id=562516571]
+[node name="Water" type="TileMapLayer" parent="Maps" unique_id=651639165]
+position = Vector2(-1000, -1000)
+tile_set = ExtResource("2_3wgvo")
+script = ExtResource("2_1kgkb")
+metadata/_custom_type_script = "uid://b2naqvroj1qwv"
+
+[node name="Base" type="TileMapLayer" parent="Maps" unique_id=562516571]
 tile_set = SubResource("TileSet_ddw0r")
 script = ExtResource("4_1kgkb")
 metadata/_custom_type_script = "uid://dk44xidmasblc"
@@ -587,7 +595,6 @@ metadata/_custom_type_script = "uid://bcvw20hvq5d3a"
 [node name="AIUnits" type="Node" parent="BattleManager" unique_id=190990544]
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=517802877]
-visible = false
 
 [node name="GUIManager" type="Control" parent="CanvasLayer" unique_id=338019399]
 top_level = true

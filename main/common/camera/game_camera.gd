@@ -116,7 +116,9 @@ func _get_max_zoom() -> float:
     return tactical_max_zoom if _mode == Mode.TACTICAL else combat_max_zoom
 
 func _on_combat_started(_scenario_data: Dictionary) -> void:
+    limit_bottom = GameState.settings.map_size.y
     set_mode(Mode.COMBAT)
 
 func _on_combat_ended(_victory: bool) -> void:
+    limit_bottom = GameState.settings.map_size.y * 2
     set_mode(Mode.TACTICAL)

@@ -1,0 +1,16 @@
+[gd_resource type="TileSet" format=3 uid="uid://dcat3u3g55gm7"]
+
+[ext_resource type="Texture2D" uid="uid://bxfardxurvmxu" path="res://main/assets/tilemaps/WaterMap.png" id="1_ypc4b"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ccd8n"]
+texture = ExtResource("1_ypc4b")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+4:1/0 = 0
+4:2/0 = 0
+4:3/0 = 0
+
+[resource]
+sources/0 = SubResource("TileSetAtlasSource_ccd8n")
