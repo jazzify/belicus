@@ -8,11 +8,11 @@ func _ready() -> void:
     EventBus.end_turn.connect(_on_end_turn)
 
 func start_battle(
-    astar_grid: AStarGrid2D,
+    pfs: PathFindingSystem,
     scenario_data: Dictionary,
 ) -> void:
     spawner = BattleSpawner.new(
-        astar_grid,
+        pfs,
         base_layer,        
         scenario_data
     )

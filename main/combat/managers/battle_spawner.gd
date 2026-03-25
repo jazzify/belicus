@@ -20,16 +20,16 @@ enum UnitType { RIFLEMAN }
 
 const DEFAULT_SPAWN_COUNT: int = 9
 
-var astar_grid: AStarGrid2D
+var path_finding: PathFindingSystem
 var base_layer: TileMapLayer
 var owner_data: Dictionary
 
 func _init(
-    _astar_grid: AStarGrid2D,
+    _path_finding: PathFindingSystem,
     _base_layer: TileMapLayer,
     _scenario_data: Dictionary,
 ) -> void:
-    astar_grid = _astar_grid
+    path_finding = _path_finding
     base_layer = _base_layer
     owner_data = {
         UnitOwner.PLAYER: {
@@ -53,19 +53,22 @@ func spawn_units(
         var pos := _get_spawn_position(spawn_points, tiles_needed)
         spawn_unit(SCENES[unit_type], unit_owner, pos)
 
-func spawn_unit(unit_scene: PackedScene, unit_owner: UnitOwner, position: Vector2) -> Unit:
+func spawn_unit(
+    unit_scene: PackedScene,
+    unit_owner: UnitOwner,
+    position: Vector2
+) -> Unit:
     var static_cfg: Dictionary  = UNIT_OWNER_SETTINGS[unit_owner]
     var runtime_cfg: Dictionary = owner_data[unit_owner]
     # Unit creation
     var unit: Unit = unit_scene.instantiate()
     unit.global_position = position
-    unit.astar_grid       = astar_grid
+    unit.path_finder = path_finding
     unit.set_collision_layer_value(static_cfg.layer, true)
     unit.set_collision_mask_value(static_cfg.mask,   true)
     unit.add_to_group(static_cfg.group)
     runtime_cfg.container.add_child(unit)
-    # Mark the tile as solid so future spawn lookups skip it
-    astar_grid.set_point_solid(base_layer.local_to_map(position))
+    path_finding.block_point(position)
     return unit
 
 func _get_spawn_position(spawn_points: Array, tiles_needed: int) -> Vector2:
@@ -73,7 +76,7 @@ func _get_spawn_position(spawn_points: Array, tiles_needed: int) -> Vector2:
     # Multi-tile types will need a contiguous-block search here.
     if tiles_needed == 1:
         for point: Vector2 in spawn_points:
-            if not astar_grid.is_point_solid(base_layer.local_to_map(point)):
+            if not path_finding.is_point_solid(point):
                 return point
 
     # Fallback: return first point if no free tile found

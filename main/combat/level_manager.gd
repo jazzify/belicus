@@ -12,6 +12,8 @@ class_name LevelManager extends Node2D
 @onready var battle_manager: BattleManager = $BattleManager
 @onready var player_container: Node = $BattleManager/PlayerUnits
 @onready var ai_container: Node = $BattleManager/AIUnits
+# Systems
+@onready var path_finding_system: PathFindingSystem = PathFindingSystem.new() 
 
 var map_width: int
 var map_height: int
@@ -25,17 +27,18 @@ func _ready() -> void:
     start_level()
 
 func start_level() -> void:
-    _setup_map()
-    var astar_grid : AStarGrid2D = _setup_astar_grid()
+    _generate_map()
+    var map = _setup_map()
+    path_finding_system.init_from_map(map)
     var scenario_data: Dictionary = _build_scenario_data()
-    battle_manager.start_battle(astar_grid, scenario_data)
+    battle_manager.start_battle(path_finding_system, scenario_data)
 
 func end_level(is_victory: bool) -> void:
     var rewards: Dictionary[String, int] = _calculate_rewards(is_victory)
     print(rewards)
     queue_free()
 
-func _setup_map() -> void:
+func _generate_map() -> void:
     # Water is decorative and covers a larger area than the playfield
     water_layer.generate_map(map_width * 3, map_height * 4)
     # Objectives must come before obstacles so the obstacle generator
@@ -48,19 +51,14 @@ func _setup_map() -> void:
         objectives_layer.get_objectives()
     )
 
-func _setup_astar_grid() -> AStarGrid2D:
-    var cell: Vector2 = Vector2(tile_size, tile_size)
-    var grid: AStarGrid2D = AStarGrid2D.new()
-    grid.region = base_layer.get_used_rect()
-    grid.cell_size = cell
-    grid.offset = cell / 2.0
-    grid.default_estimate_heuristic = AStarGrid2D.HEURISTIC_CHEBYSHEV
-    grid.default_compute_heuristic = AStarGrid2D.HEURISTIC_CHEBYSHEV
-    grid.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
-    grid.update()
-    for cell_pos in obstacles_layer.get_used_cells():
-        grid.set_point_solid(cell_pos)
-    return grid
+func _setup_map() -> GeneratedMap:
+    var map = GeneratedMap.new()
+    map.width = map_width
+    map.height = map_height
+    map.base_layer = base_layer
+    map.objectives = objectives_layer.get_used_cells()
+    map.obstacles = obstacles_layer.get_used_cells()
+    return map
 
 func _build_scenario_data() -> Dictionary:
     var objectives: Dictionary[String, Dictionary] = objectives_layer.get_objectives()

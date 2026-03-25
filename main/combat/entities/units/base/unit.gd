@@ -11,7 +11,8 @@ signal death(Unit)
 @export var sprite: Sprite2D
 @export var animation_player: AnimationPlayer
 @export var collision_shape: CollisionShape2D
-var astar_grid: AStarGrid2D
+# Systems
+var path_finder: PathFindingSystem
 
 var _frames_since_facing_update: int = 0
 var _moved_this_frame: bool = false
@@ -21,6 +22,9 @@ func _ready() -> void:
         stats.initialize()
     if inventory:
         inventory.initialize()
+
+@abstract
+func take_damage(amount: float, _attacker: Unit = null)
 
 func move(p_velocity: Vector2) -> void:
     velocity = lerp(velocity, p_velocity, 0.2)
@@ -44,10 +48,6 @@ func face_dir(dir: float) -> void:
         return
     sprite.flip_h = should_flip
     _frames_since_facing_update = 0
-
-@abstract
-func take_damage(amount: float, _attacker: Unit = null)
-
 
 func kill():
     animation_player.play("die_right")
