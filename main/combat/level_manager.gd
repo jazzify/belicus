@@ -10,32 +10,37 @@ class_name LevelManager extends Node2D
 @onready var obstacles_layer: ObstaclesGenerator = $Maps/Obstacles
 # Managers
 @onready var battle_manager: BattleManager = $BattleManager
+@onready var ai_container: Node = $BattleManager/AIUnits
+@onready var player_container: Node = $BattleManager/PlayerUnits
 
 func _ready() -> void:
     EventBus.combat_ended.connect(end_level)
-    _setup_map()
-    start_level(_setup_astar())
+    start_level()
 
-func start_level(astar_grid: AStarGrid2D) -> void:
+func start_level() -> void:
     # TODO: Add loading screen
+    _setup_map()
+    var _astar_grid = _setup_astar_grid()
     var _scenario_data = {
-        "ai_spawn_points": _get_local_from_map(
-            objectives_layer.get_objectives()["bases"].used_tiles[1]
-        )
+        "player": {
+            "container": player_container,
+            "spawn_points": _get_local_from_map(
+                objectives_layer.get_objectives()["bases"].used_tiles[0]
+            )
+        },
+        "ai": {
+            "container": ai_container,
+            "spawn_points": _get_local_from_map(
+                objectives_layer.get_objectives()["bases"].used_tiles[1]
+            )
+        }
     }
-    battle_manager.start_battle(_scenario_data, astar_grid)
+    battle_manager.start_battle(_astar_grid, _scenario_data)
 
 func end_level(is_victory: bool) -> void:
-    var _rewards = calculate_rewards(is_victory)
+    var _rewards = _calculate_rewards(is_victory)
     print(_rewards)
     queue_free()
-
-func calculate_rewards(victory: bool) -> Dictionary:
-    if not victory:
-        return {"gold": 0, "experience": 0}
-
-    var base_gold = (game_node.difficulty + 1) * 100
-    return {"gold": ceili(base_gold),"experience": ceili(base_gold * 0.5)}
 
 func _setup_map() -> void:
     water_layer.generate_map(map_width*3, map_height*4)
@@ -47,7 +52,7 @@ func _setup_map() -> void:
         objectives_layer.get_objectives()
     )
 
-func _setup_astar() -> AStarGrid2D:
+func _setup_astar_grid() -> AStarGrid2D:
     var _tile_size: Vector2 = Vector2(
         GameState.settings.TILE_SIZE,
         GameState.settings.TILE_SIZE
@@ -64,10 +69,17 @@ func _setup_astar() -> AStarGrid2D:
         _astar_grid.set_point_solid(_cell)
     return _astar_grid
 
-func _get_local_from_map(positions: Array[Vector2i]):
-    var _local_pos = []
+func _get_local_from_map(positions: Array[Vector2i]) -> Array[Vector2]:
+    var _local_pos: Array[Vector2] = []
     for _pos in positions:
         _local_pos.append(base_layer.map_to_local(_pos))
     return _local_pos
+    
+func _calculate_rewards(victory: bool) -> Dictionary[String, int]:
+    if not victory:
+        return {"gold": 0, "experience": 0}
+
+    var base_gold = (game_node.difficulty + 1) * 100
+    return {"gold": ceili(base_gold),"experience": ceili(base_gold * 0.5)}
     
     

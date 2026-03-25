@@ -6,7 +6,6 @@ signal death(Unit)
 # Resources
 @export var stats: UnitStats
 @export var inventory: UnitInventory
-@export var movement: UnitMovement
 
 # Components
 @export var sprite: Sprite2D
@@ -30,22 +29,25 @@ func move(p_velocity: Vector2) -> void:
 
 func update_facing() -> void:
     _frames_since_facing_update += 1
-    if _frames_since_facing_update > 3:
-        face_dir(velocity.x)
+    if _frames_since_facing_update < 3:
+        return
+    face_dir(velocity.x)
 
 func face_dir(dir: float) -> void:
-    if dir > 0.0 and sprite.scale.x < 0.0:
-        sprite.scale.x = 1.0
-        _frames_since_facing_update = 0
-    if dir < 0.0 and sprite.scale.x > 0.0:
-        sprite.scale.x = -1.0
-        _frames_since_facing_update = 0
+    # ignore zero (no horizontal movement)
+    var desired := signf(dir)
+    if desired == 0.0:
+        return
+    # flip_h = true means facing left
+    var should_flip := desired < 0.0
+    if sprite.flip_h == should_flip:
+        return
+    sprite.flip_h = should_flip
+    _frames_since_facing_update = 0
 
-func take_damage(amount: float, _attacker: Unit = null):
-    # TODO: Add armor to inventory and here
-    stats.health = stats.health - amount
-    if stats.health <= 0:
-        kill()
+@abstract
+func take_damage(amount: float, _attacker: Unit = null)
+
 
 func kill():
     animation_player.play("die_right")

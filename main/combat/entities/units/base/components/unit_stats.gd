@@ -14,6 +14,8 @@ const TYPE_COLORS: Dictionary = {
 @export var gold_cost: int = 0
 @export var max_health: float = 100.0
 @export var health: float = 0.0
+@export var base_speed: float = 80.0
+
 
 func initialize():
     health = max_health

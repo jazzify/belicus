@@ -365,7 +365,7 @@ terrain_set_0/terrain_0/name = "Dirt"
 terrain_set_0/terrain_0/color = Color(0.747342, 0, 0.1687634, 1)
 sources/0 = SubResource("TileSetAtlasSource_hx2gk")
 
-[node name="MapController" type="Node2D" unique_id=8789281]
+[node name="MainGame" type="Node2D" unique_id=8789281]
 script = ExtResource("1_s1cj2")
 metadata/_custom_type_script = "uid://bruxv8b7d3245"
 

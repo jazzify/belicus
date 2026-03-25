@@ -12,6 +12,7 @@
 [ext_resource type="Script" uid="uid://bsywc64uq5lk5" path="res://main/combat/maps/generators/obstacles_generator.gd" id="6_mfkqn"]
 [ext_resource type="Script" uid="uid://bcvw20hvq5d3a" path="res://main/combat/managers/battle_manager.gd" id="7_qlb53"]
 [ext_resource type="Script" uid="uid://curjdy0bpmhtw" path="res://main/combat/gui/gui_manager.gd" id="8_mye5w"]
+[ext_resource type="Texture2D" uid="uid://jrtlbkxbn7b7" path="res://main/assets/tilemaps/attack_nodes/attack_node1.png" id="13_mfkqn"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_fo7si"]
 texture = ExtResource("3_sk6b8")
@@ -559,6 +560,14 @@ terrain_set_0/terrain_0/name = "Terrain 0"
 terrain_set_0/terrain_0/color = Color(0.31757784, 0.2774168, 0.8299078, 1)
 sources/2 = SubResource("TileSetAtlasSource_ddw0r")
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mfkqn"]
+bg_color = Color(0, 0, 0, 0.48235294)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.03529412, 0.039215688, 0.078431375, 1)
+
 [node name="LevelManager" type="Node2D" unique_id=598185133]
 script = ExtResource("1_qb3jt")
 metadata/_custom_type_script = "uid://bponlaoxdh3ei"
@@ -599,60 +608,208 @@ metadata/_custom_type_script = "uid://bcvw20hvq5d3a"
 [node name="GUIManager" type="Control" parent="CanvasLayer" unique_id=338019399]
 top_level = true
 layout_mode = 3
-anchors_preset = 0
-offset_top = 576.0
-offset_right = 1280.0
-offset_bottom = 720.0
-script = ExtResource("8_mye5w")
-
-[node name="Panel" type="Panel" parent="CanvasLayer/GUIManager" unique_id=1904917680]
-layout_mode = 1
-anchors_preset = -1
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-size_flags_horizontal = 4
-size_flags_vertical = 4
-
-[node name="PanelContainer3" type="PanelContainer" parent="CanvasLayer/GUIManager/Panel" unique_id=464233927]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.072000004
-anchor_top = 0.06666667
-anchor_right = 0.35200003
-anchor_bottom = 0.933
-offset_left = 37.839996
-offset_right = -37.560028
-offset_bottom = 0.05000305
+offset_top = 576.0
+grow_horizontal = 2
 grow_vertical = 2
-size_flags_horizontal = 0
+script = ExtResource("8_mye5w")
 
-[node name="GridContainer" type="VBoxContainer" parent="CanvasLayer/GUIManager/Panel/PanelContainer3" unique_id=374530229]
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-alignment = 1
-
-[node name="Label" type="Label" parent="CanvasLayer/GUIManager/Panel/PanelContainer3/GridContainer" unique_id=599607362]
-layout_mode = 2
-text = "Gold: 100
-Base Health: 100
-Una monda: nonas"
-
-[node name="Button" type="Button" parent="CanvasLayer/GUIManager/Panel/PanelContainer3/GridContainer" unique_id=1417478740]
-layout_mode = 2
-text = "Upgrades"
-
-[node name="PlayerSpawner" type="PanelContainer" parent="CanvasLayer/GUIManager/Panel" unique_id=873869810]
+[node name="Panel2" type="Panel" parent="CanvasLayer/GUIManager" unique_id=519852834]
+clip_contents = true
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.5
-anchor_top = 0.05
-anchor_right = 0.5
-anchor_bottom = 0.95
+anchor_top = -0.74500006
+anchor_right = 0.18800001
+anchor_bottom = 1.0
+offset_top = 0.06815338
+offset_right = 0.35998535
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_mfkqn")
+
+[node name="Panel" type="Panel" parent="CanvasLayer/GUIManager/Panel2" unique_id=1904917680]
+clip_contents = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.09
+anchor_top = 0.09
+anchor_right = 0.9
+anchor_bottom = 0.9
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 
-[node name="GridContainer" type="HBoxContainer" parent="CanvasLayer/GUIManager/Panel/PlayerSpawner" unique_id=1523389805]
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/GUIManager/Panel2/Panel" unique_id=1965238419]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="CanvasLayer/GUIManager/Panel2/Panel/VBoxContainer" unique_id=172706775]
+layout_mode = 2
+size_flags_vertical = 3
+draw_focus_border = true
+scroll_hint_mode = 3
+tile_scroll_hint = true
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/GUIManager/Panel2/Panel/VBoxContainer/ScrollContainer" unique_id=674981240]
+layout_mode = 2
+alignment = 1
+
+[node name="PanelContainer3" type="PanelContainer" parent="CanvasLayer/GUIManager/Panel2/Panel/VBoxContainer/ScrollContainer/HBoxContainer" unique_id=464233927]
+layout_mode = 2
+
+[node name="GridContainer" type="VBoxContainer" parent="CanvasLayer/GUIManager/Panel2/Panel/VBoxContainer/ScrollContainer/HBoxContainer/PanelContainer3" unique_id=374530229]
+layout_mode = 2
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/GUIManager/Panel2/Panel/VBoxContainer/ScrollContainer/HBoxContainer/PanelContainer3/GridContainer" unique_id=406191098]
+layout_mode = 2
+texture = ExtResource("13_mfkqn")
+expand_mode = 5
+
+[node name="Label" type="Label" parent="CanvasLayer/GUIManager/Panel2/Panel/VBoxContainer/ScrollContainer/HBoxContainer/PanelContainer3/GridContainer" unique_id=599607362]
+layout_mode = 2
+text = "Gold: 100
+Base Health: 100"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="CanvasLayer/GUIManager/Panel2/Panel/VBoxContainer/ScrollContainer/HBoxContainer/PanelContainer3/GridContainer" unique_id=1417478740]
+layout_mode = 2
+text = "Upgrades"
+
+[node name="PanelContainer4" type="PanelContainer" parent="CanvasLayer/GUIManager/Panel2/Panel/VBoxContainer/ScrollContainer/HBoxContainer" unique_id=2129458247]
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="GridContainer" type="VBoxContainer" parent="CanvasLayer/GUIManager/Panel2/Panel/VBoxContainer/ScrollContainer/HBoxContainer/PanelContainer4" unique_id=85337850]
+layout_mode = 2
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/GUIManager/Panel2/Panel/VBoxContainer/ScrollContainer/HBoxContainer/PanelContainer4/GridContainer" unique_id=1626629408]
+layout_mode = 2
+texture = ExtResource("13_mfkqn")
+expand_mode = 5
+
+[node name="Label" type="Label" parent="CanvasLayer/GUIManager/Panel2/Panel/VBoxContainer/ScrollContainer/HBoxContainer/PanelContainer4/GridContainer" unique_id=466938097]
+layout_mode = 2
+text = "Gold: 100
+Base Health: 100"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="CanvasLayer/GUIManager/Panel2/Panel/VBoxContainer/ScrollContainer/HBoxContainer/PanelContainer4/GridContainer" unique_id=385483233]
+layout_mode = 2
+text = "Upgrades"
+
+[node name="PanelContainer5" type="PanelContainer" parent="CanvasLayer/GUIManager/Panel2/Panel/VBoxContainer/ScrollContainer/HBoxContainer" unique_id=1947299478]
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="GridContainer" type="VBoxContainer" parent="CanvasLayer/GUIManager/Panel2/Panel/VBoxContainer/ScrollContainer/HBoxContainer/PanelContainer5" unique_id=1776843231]
+layout_mode = 2
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/GUIManager/Panel2/Panel/VBoxContainer/ScrollContainer/HBoxContainer/PanelContainer5/GridContainer" unique_id=1399866354]
+layout_mode = 2
+texture = ExtResource("13_mfkqn")
+expand_mode = 5
+
+[node name="Label" type="Label" parent="CanvasLayer/GUIManager/Panel2/Panel/VBoxContainer/ScrollContainer/HBoxContainer/PanelContainer5/GridContainer" unique_id=1203444329]
+layout_mode = 2
+text = "Gold: 100
+Base Health: 100"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="CanvasLayer/GUIManager/Panel2/Panel/VBoxContainer/ScrollContainer/HBoxContainer/PanelContainer5/GridContainer" unique_id=1491824385]
+layout_mode = 2
+text = "Upgrades"
+
+[node name="PanelContainer6" type="PanelContainer" parent="CanvasLayer/GUIManager/Panel2/Panel/VBoxContainer/ScrollContainer/HBoxContainer" unique_id=1979005957]
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="GridContainer" type="VBoxContainer" parent="CanvasLayer/GUIManager/Panel2/Panel/VBoxContainer/ScrollContainer/HBoxContainer/PanelContainer6" unique_id=633650281]
+layout_mode = 2
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/GUIManager/Panel2/Panel/VBoxContainer/ScrollContainer/HBoxContainer/PanelContainer6/GridContainer" unique_id=830213250]
+layout_mode = 2
+texture = ExtResource("13_mfkqn")
+expand_mode = 5
+
+[node name="Label" type="Label" parent="CanvasLayer/GUIManager/Panel2/Panel/VBoxContainer/ScrollContainer/HBoxContainer/PanelContainer6/GridContainer" unique_id=748391225]
+layout_mode = 2
+text = "Gold: 100
+Base Health: 100"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="CanvasLayer/GUIManager/Panel2/Panel/VBoxContainer/ScrollContainer/HBoxContainer/PanelContainer6/GridContainer" unique_id=1956751651]
+layout_mode = 2
+text = "Upgrades"
+
+[node name="PanelContainer7" type="PanelContainer" parent="CanvasLayer/GUIManager/Panel2/Panel/VBoxContainer/ScrollContainer/HBoxContainer" unique_id=883526473]
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="GridContainer" type="VBoxContainer" parent="CanvasLayer/GUIManager/Panel2/Panel/VBoxContainer/ScrollContainer/HBoxContainer/PanelContainer7" unique_id=295800651]
+layout_mode = 2
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/GUIManager/Panel2/Panel/VBoxContainer/ScrollContainer/HBoxContainer/PanelContainer7/GridContainer" unique_id=1774378883]
+layout_mode = 2
+texture = ExtResource("13_mfkqn")
+expand_mode = 5
+
+[node name="Label" type="Label" parent="CanvasLayer/GUIManager/Panel2/Panel/VBoxContainer/ScrollContainer/HBoxContainer/PanelContainer7/GridContainer" unique_id=680470461]
+layout_mode = 2
+text = "Gold: 100
+Base Health: 100"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="CanvasLayer/GUIManager/Panel2/Panel/VBoxContainer/ScrollContainer/HBoxContainer/PanelContainer7/GridContainer" unique_id=1563980511]
+layout_mode = 2
+text = "Upgrades"
+
+[node name="PanelContainer8" type="PanelContainer" parent="CanvasLayer/GUIManager/Panel2/Panel/VBoxContainer/ScrollContainer/HBoxContainer" unique_id=626194960]
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="GridContainer" type="VBoxContainer" parent="CanvasLayer/GUIManager/Panel2/Panel/VBoxContainer/ScrollContainer/HBoxContainer/PanelContainer8" unique_id=124287783]
+layout_mode = 2
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/GUIManager/Panel2/Panel/VBoxContainer/ScrollContainer/HBoxContainer/PanelContainer8/GridContainer" unique_id=386025376]
+layout_mode = 2
+texture = ExtResource("13_mfkqn")
+expand_mode = 5
+
+[node name="Label" type="Label" parent="CanvasLayer/GUIManager/Panel2/Panel/VBoxContainer/ScrollContainer/HBoxContainer/PanelContainer8/GridContainer" unique_id=1123382953]
+layout_mode = 2
+text = "Gold: 100
+Base Health: 100"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="CanvasLayer/GUIManager/Panel2/Panel/VBoxContainer/ScrollContainer/HBoxContainer/PanelContainer8/GridContainer" unique_id=17525694]
+layout_mode = 2
+text = "Upgrades"
+
+[node name="PlayerSpawner" type="PanelContainer" parent="CanvasLayer/GUIManager/Panel2/Panel/VBoxContainer" unique_id=873869810]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="GridContainer" type="HBoxContainer" parent="CanvasLayer/GUIManager/Panel2/Panel/VBoxContainer/PlayerSpawner" unique_id=1523389805]
 layout_mode = 2
