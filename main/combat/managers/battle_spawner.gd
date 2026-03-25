@@ -1,18 +1,28 @@
 class_name BattleSpawner extends Object
 
-const rifle_man: PackedScene = preload(
-    "res://main/combat/entities/units/classes/rifleman/rifleman.tscn"
-)
+const SCENES: Dictionary = {
+    UnitType.RIFLEMAN: preload(
+        "res://main/combat/entities/units/classes/rifleman/rifleman.tscn"
+    )
+}
+
 const UNIT_TYPE_SETTINGS: Dictionary = {
-    UnitType.RIFLEMAN: {"tiles_needed": 1}
+    UnitType.RIFLEMAN: { "tiles_needed": 1 }
+}
+
+const UNIT_OWNER_SETTINGS: Dictionary = {
+    UnitOwner.PLAYER: { "layer": 2, "mask": 3, "group": "player" },
+    UnitOwner.AI: { "layer": 3, "mask": 2, "group": "ai" },
 }
 
 enum UnitOwner { PLAYER, AI }
 enum UnitType { RIFLEMAN }
 
+const DEFAULT_SPAWN_COUNT: int = 9
+
 var astar_grid: AStarGrid2D
 var base_layer: TileMapLayer
-var unit_settings: Dictionary
+var owner_data: Dictionary
 
 func _init(
     _astar_grid: AStarGrid2D,
@@ -21,75 +31,50 @@ func _init(
 ) -> void:
     astar_grid = _astar_grid
     base_layer = _base_layer
-    unit_settings = {
+    owner_data = {
         UnitOwner.PLAYER: {
-            "layer": 2,
-            "mask": 3,
-            "group": "player",
             "container": _scenario_data.player.container,
-            "spawn_points": _scenario_data.player.spawn_points
+            "spawn_points": _scenario_data.player.spawn_points,
         },
         UnitOwner.AI: {
-            "layer": 3,
-            "mask": 2,
-            "group": "ai",
             "container": _scenario_data.ai.container,
-            "spawn_points": _scenario_data.ai.spawn_points
+            "spawn_points": _scenario_data.ai.spawn_points,
         },
     }
 
 func spawn_units(
     unit_owner: UnitOwner,
     unit_type: UnitType,
-):
-    var unit: PackedScene
-    if unit_type == UnitType.RIFLEMAN:
-        unit = rifle_man
+    count: int = DEFAULT_SPAWN_COUNT,
+) -> void:
+    var spawn_points: Array = owner_data[unit_owner].spawn_points
+    var tiles_needed: int = UNIT_TYPE_SETTINGS[unit_type].tiles_needed
+    for i in count:
+        var pos := _get_spawn_position(spawn_points, tiles_needed)
+        spawn_unit(SCENES[unit_type], unit_owner, pos)
 
-    var owner_settings: Dictionary = unit_settings[unit_owner]
-    var type_settings: Dictionary = UNIT_TYPE_SETTINGS[unit_type]
-    for i in range(9):
-        var pos: Vector2 = _get_spawn_position(
-            owner_settings.spawn_points,
-            type_settings.tiles_needed
-        )
-        spawn_unit(
-            unit,
-            unit_owner,
-            pos,
-        )
-
-func spawn_unit(
-    unit_scene: PackedScene,
-    unit_owner: UnitOwner,
-    position: Vector2,
-) -> Unit:
-    var settings: Dictionary = unit_settings[unit_owner]
+func spawn_unit(unit_scene: PackedScene, unit_owner: UnitOwner, position: Vector2) -> Unit:
+    var static_cfg: Dictionary  = UNIT_OWNER_SETTINGS[unit_owner]
+    var runtime_cfg: Dictionary = owner_data[unit_owner]
+    # Unit creation
     var unit: Unit = unit_scene.instantiate()
     unit.global_position = position
-    unit.astar_grid = astar_grid
-    unit.set_collision_layer_value(settings.layer, true)
-    unit.set_collision_mask_value(settings.mask, true)
-    unit.add_to_group(settings.group)
-    settings.container.add_child(unit)
-    astar_grid.set_point_solid(base_layer.local_to_map(position))    
+    unit.astar_grid       = astar_grid
+    unit.set_collision_layer_value(static_cfg.layer, true)
+    unit.set_collision_mask_value(static_cfg.mask,   true)
+    unit.add_to_group(static_cfg.group)
+    runtime_cfg.container.add_child(unit)
+    # Mark the tile as solid so future spawn lookups skip it
+    astar_grid.set_point_solid(base_layer.local_to_map(position))
     return unit
 
-func _get_spawn_position(spawn_points, tiles_needed) -> Vector2:
+func _get_spawn_position(spawn_points: Array, tiles_needed: int) -> Vector2:
+    # TODO: Only single-tile placement is supported right now.
+    # Multi-tile types will need a contiguous-block search here.
     if tiles_needed == 1:
-        for point in spawn_points:
-            var map_point = base_layer.local_to_map(point)
-            if astar_grid.is_point_solid(map_point):
-                continue
-            else:
+        for point: Vector2 in spawn_points:
+            if not astar_grid.is_point_solid(base_layer.local_to_map(point)):
                 return point
+
+    # Fallback: return first point if no free tile found
     return spawn_points[0]
-    
-func _validate_spawn_points(
-    spawn_points: Array,
-    unit_type: UnitType
-):
-    var settings: Dictionary = UNIT_TYPE_SETTINGS[unit_type]
-    if len(spawn_points) < settings.tiles_needed:
-        push_error("No space available to spawn unit ", unit_type)
-    return
