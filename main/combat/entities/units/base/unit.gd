@@ -3,6 +3,9 @@ class_name Unit extends CharacterBody2D
 
 signal death(Unit)
 
+enum Owner { PLAYER, AI }
+enum Type { RIFLEMAN }
+
 # Resources
 @export var stats: UnitStats
 @export var inventory: UnitInventory

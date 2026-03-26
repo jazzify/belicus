@@ -32,6 +32,8 @@ func start_level() -> void:
     path_finding_system.init_from_map(map)
     var scenario_data: Dictionary = _build_scenario_data()
     battle_manager.start_battle(path_finding_system, scenario_data)
+    EventBus.combat_started.emit(scenario_data)
+
 
 func end_level(is_victory: bool) -> void:
     var rewards: Dictionary[String, int] = _calculate_rewards(is_victory)

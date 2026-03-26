@@ -1,22 +1,19 @@
 class_name BattleSpawner extends Object
 
 const SCENES: Dictionary = {
-    UnitType.RIFLEMAN: preload(
+    Unit.Type.RIFLEMAN: preload(
         "res://main/combat/entities/units/classes/rifleman/rifleman.tscn"
     )
 }
 
 const UNIT_TYPE_SETTINGS: Dictionary = {
-    UnitType.RIFLEMAN: { "tiles_needed": 1 }
+    Unit.Type.RIFLEMAN: { "tiles_needed": 1 }
 }
 
 const UNIT_OWNER_SETTINGS: Dictionary = {
-    UnitOwner.PLAYER: { "layer": 2, "mask": 3, "group": "player" },
-    UnitOwner.AI: { "layer": 3, "mask": 2, "group": "ai" },
+    Unit.Owner.PLAYER: { "layer": 2, "mask": 3, "group": "player" },
+    Unit.Owner.AI: { "layer": 3, "mask": 2, "group": "ai" },
 }
-
-enum UnitOwner { PLAYER, AI }
-enum UnitType { RIFLEMAN }
 
 const DEFAULT_SPAWN_COUNT: int = 9
 
@@ -29,19 +26,19 @@ func _init(
 ) -> void:
     path_finding = _path_finding
     owner_data = {
-        UnitOwner.PLAYER: {
+        Unit.Owner.PLAYER: {
             "container": _scenario_data.player.container,
             "spawn_points": _scenario_data.player.spawn_points,
         },
-        UnitOwner.AI: {
+        Unit.Owner.AI: {
             "container": _scenario_data.ai.container,
             "spawn_points": _scenario_data.ai.spawn_points,
         },
     }
 
 func spawn_units(
-    unit_owner: UnitOwner,
-    unit_type: UnitType,
+    unit_owner: Unit.Owner,
+    unit_type: Unit.Type,
     count: int = DEFAULT_SPAWN_COUNT,
 ) -> void:
     var spawn_points: Array = owner_data[unit_owner].spawn_points
@@ -52,7 +49,7 @@ func spawn_units(
 
 func spawn_unit(
     unit_scene: PackedScene,
-    unit_owner: UnitOwner,
+    unit_owner: Unit.Owner,
     position: Vector2
 ) -> Unit:
     var static_cfg: Dictionary  = UNIT_OWNER_SETTINGS[unit_owner]

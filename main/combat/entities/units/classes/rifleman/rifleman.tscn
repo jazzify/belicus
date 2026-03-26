@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://dt36xopeef5cm" path="res://main/combat/entities/units/classes/rifleman/rifleman.gd" id="1_hxhku"]
 [ext_resource type="Script" uid="uid://d0tcjyunjo5sc" path="res://main/combat/entities/units/base/components/unit_stats.gd" id="2_50xve"]
 [ext_resource type="Script" uid="uid://sea5ls5do1ya" path="res://main/combat/entities/units/base/components/unit_inventory.gd" id="3_jqrdt"]
-[ext_resource type="Script" uid="uid://bx5ysigfanvx3" path="res://main/combat/entities/units/base/components/unit_movement.gd" id="4_jiear"]
 [ext_resource type="Texture2D" uid="uid://3il1fasvibj5" path="res://main/assets/units/movement/idle_run.png" id="5_ap5sf"]
 
 [sub_resource type="Resource" id="Resource_5x7xr"]
@@ -14,9 +13,6 @@ metadata/_custom_type_script = "uid://d0tcjyunjo5sc"
 [sub_resource type="Resource" id="Resource_t81gs"]
 script = ExtResource("3_jqrdt")
 metadata/_custom_type_script = "uid://sea5ls5do1ya"
-
-[sub_resource type="Resource" id="Resource_q61di"]
-script = ExtResource("4_jiear")
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_gt8jb"]
 radius = 5.0990195
@@ -87,7 +83,6 @@ collision_mask = 0
 script = ExtResource("1_hxhku")
 stats = SubResource("Resource_5x7xr")
 inventory = SubResource("Resource_t81gs")
-movement = SubResource("Resource_q61di")
 sprite = NodePath("Sprite2D")
 animation_player = NodePath("AnimationPlayer")
 collision_shape = NodePath("CollisionShape2D")
