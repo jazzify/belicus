@@ -21,16 +21,13 @@ enum UnitType { RIFLEMAN }
 const DEFAULT_SPAWN_COUNT: int = 9
 
 var path_finding: PathFindingSystem
-var base_layer: TileMapLayer
 var owner_data: Dictionary
 
 func _init(
     _path_finding: PathFindingSystem,
-    _base_layer: TileMapLayer,
     _scenario_data: Dictionary,
 ) -> void:
     path_finding = _path_finding
-    base_layer = _base_layer
     owner_data = {
         UnitOwner.PLAYER: {
             "container": _scenario_data.player.container,

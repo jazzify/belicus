@@ -1,7 +1,5 @@
 class_name BattleManager extends Node2D
 
-@onready var base_layer: TileMapLayer = $"../Maps/Base"
-
 var spawner: BattleSpawner
 
 func _ready() -> void:
@@ -13,7 +11,6 @@ func start_battle(
 ) -> void:
     spawner = BattleSpawner.new(
         pfs,
-        base_layer,        
         scenario_data
     )
     spawner.spawn_units(
