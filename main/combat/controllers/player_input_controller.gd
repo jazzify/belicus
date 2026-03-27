@@ -2,6 +2,7 @@ class_name PlayerInputController extends Node
 
 signal intent_ready(intent: ActionIntent)
 
+@onready var combat_camera: CombatCamera = $"../CombatCamera"
 @onready var battle_manager: BattleManager = $"../BattleManager"
 @onready var base_layer: TileMapLayer = $"../Maps/Base"
 @onready var highlighter: Highlighter = $"../Highlighter"
@@ -14,8 +15,12 @@ var selected_unit: Unit = null
 func _unhandled_input(event: InputEvent) -> void:
     if not event is InputEventMouseButton:
         return
+    combat_camera.handle_mouse_wheel(event)
     if not event.pressed or event.button_index != MOUSE_BUTTON_LEFT:
         return
+    _handle_mouse_button(event)
+
+func _handle_mouse_button(event: InputEventMouseButton):
     var world_pos = get_viewport().get_canvas_transform().affine_inverse() * event.position
     var cell = base_layer.local_to_map(base_layer.to_local(world_pos))
     match state:

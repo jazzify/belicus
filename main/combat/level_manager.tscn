@@ -5,8 +5,8 @@
 [ext_resource type="TileSet" uid="uid://dcat3u3g55gm7" path="res://main/common/resources/water_layer_tileset.tres" id="2_3wgvo"]
 [ext_resource type="Texture2D" uid="uid://btxt0flxg3crl" path="res://main/assets/tilemaps/highlights/highlights.png" id="2_mye5w"]
 [ext_resource type="Script" uid="uid://3k2fvc0uk2v5" path="res://main/combat/highlighter.gd" id="2_qlb53"]
-[ext_resource type="Script" uid="uid://dgv4ir6eqfrg0" path="res://main/common/camera/game_camera.gd" id="2_s8fdc"]
 [ext_resource type="Script" uid="uid://bsbh8g1xb0g52" path="res://main/combat/maps/generators/objectives_generator.gd" id="2_squ3h"]
+[ext_resource type="Script" uid="uid://bi35ugpb3u04s" path="res://main/combat/combat_camera.gd" id="3_s8fdc"]
 [ext_resource type="Texture2D" uid="uid://dp64upvdbp5ov" path="res://main/assets/tilemaps/TerrainMap.png" id="3_sk6b8"]
 [ext_resource type="Script" uid="uid://dk44xidmasblc" path="res://main/combat/maps/generators/terrain_generator.gd" id="4_1kgkb"]
 [ext_resource type="PackedScene" uid="uid://bgsaimgcw8soc" path="res://main/combat/entities/objectives/bases/objective.tscn" id="4_squ3h"]
@@ -586,17 +586,17 @@ border_color = Color(0.03529412, 0.039215688, 0.078431375, 1)
 script = ExtResource("1_qb3jt")
 metadata/_custom_type_script = "uid://bponlaoxdh3ei"
 
-[node name="GameCamera" type="Camera2D" parent="." unique_id=1087884560]
-limit_left = 0
-limit_top = 0
-limit_right = 1280
-limit_bottom = 1440
-script = ExtResource("2_s8fdc")
-metadata/_custom_type_script = "uid://dgv4ir6eqfrg0"
-
 [node name="PlayerInputController" type="Node" parent="." unique_id=2044996270]
 script = ExtResource("14_vovdd")
 metadata/_custom_type_script = "uid://ceur1c72sgg7g"
+
+[node name="CombatCamera" type="Camera2D" parent="." unique_id=222138068]
+limit_left = -100
+limit_top = -100
+script = ExtResource("3_s8fdc")
+min_zoom = 1.0
+max_zoom = 2.0
+metadata/_custom_type_script = "uid://bi35ugpb3u04s"
 
 [node name="Maps" type="Node2D" parent="." unique_id=1323422228]
 

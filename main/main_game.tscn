@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b8obug0k1xtkq"]
 
-[ext_resource type="Script" uid="uid://dgv4ir6eqfrg0" path="res://main/common/camera/game_camera.gd" id="1_camera"]
 [ext_resource type="Script" uid="uid://bruxv8b7d3245" path="res://main/game_controller.gd" id="1_s1cj2"]
+[ext_resource type="Script" uid="uid://cp6gch0va80yw" path="res://main/tactical/tactic_camera.gd" id="2_qe0c3"]
 [ext_resource type="Script" uid="uid://ceovac6wii320" path="res://main/tactical/tactic_manager.gd" id="3_dpe3l"]
 [ext_resource type="Script" uid="uid://b5bf7egss1pwa" path="res://main/tactical/gui/tactical_ui_manager.gd" id="4_ykneo"]
 [ext_resource type="Shader" uid="uid://c25rnxqrmekdx" path="res://main/tactical/shaders/water_shader.gdshader" id="5_dpe3l"]
@@ -369,13 +369,14 @@ sources/0 = SubResource("TileSetAtlasSource_hx2gk")
 script = ExtResource("1_s1cj2")
 metadata/_custom_type_script = "uid://bruxv8b7d3245"
 
-[node name="GameCamera" type="Camera2D" parent="." unique_id=196786035]
-limit_left = 0
-limit_top = 0
-limit_right = 1280
-limit_bottom = 1440
-script = ExtResource("1_camera")
-metadata/_custom_type_script = "uid://dgv4ir6eqfrg0"
+[node name="TacticCamera" type="Camera2D" parent="." unique_id=1514123405]
+script = ExtResource("2_qe0c3")
+base_speed = 800.0
+max_speed = 1200.0
+acceleration = 8.0
+min_zoom = 0.5
+max_zoom = 2.0
+metadata/_custom_type_script = "uid://cp6gch0va80yw"
 
 [node name="TacticManager" type="Node2D" parent="." unique_id=1120304616]
 script = ExtResource("3_dpe3l")
