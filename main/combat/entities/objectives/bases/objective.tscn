@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bgsaimgcw8soc"]
 
-[ext_resource type="Texture2D" uid="uid://bwk0q14d4bm1f" path="res://local/icon.svg" id="1_b6446"]
+[ext_resource type="Texture2D" uid="uid://bo48okj5h7g2d" path="res://main/assets/folley/trees.png" id="1_b6446"]
 
 [node name="Objective" type="Node2D" unique_id=2144398922]
 
