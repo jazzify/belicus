@@ -2,14 +2,18 @@
 class_name Unit extends CharacterBody2D
 
 signal death(Unit)
+signal selected(Unit)
 
 enum Owner { PLAYER, AI }
 enum Type { RIFLEMAN }
 
+@export var unit_owner: Owner
+var grid_position: Vector2i = Vector2i.ZERO:
+    get: return path_finder.get_map_from_local(global_position)
+        
 # Resources
 @export var stats: UnitStats
 @export var inventory: UnitInventory
-
 # Components
 @export var sprite: Sprite2D
 @export var animation_player: AnimationPlayer
