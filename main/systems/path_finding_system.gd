@@ -16,8 +16,11 @@ func block_point(point: Vector2) -> void:
 func unblock_point(point: Vector2) -> void:
     _astar.set_point_solid(_terrain.local_to_map(point), false)
     
-func calculate_path(from: Vector2, to: Vector2):
+func calculate_path(from: Vector2, to: Vector2) -> PackedVector2Array:
     return _astar.get_point_path(from, to, false)
+    
+func get_map_from_local(local: Vector2) -> Vector2i:
+    return _terrain.local_to_map(local)
 
 func _setup_astar(map: GeneratedMap) -> AStarGrid2D:
     var cell_size: Vector2 = Vector2(
