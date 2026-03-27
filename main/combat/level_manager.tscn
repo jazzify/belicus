@@ -3,6 +3,9 @@
 [ext_resource type="Script" uid="uid://bponlaoxdh3ei" path="res://main/combat/level_manager.gd" id="1_qb3jt"]
 [ext_resource type="Script" uid="uid://b2naqvroj1qwv" path="res://main/tactical/maps/water_map.gd" id="2_1kgkb"]
 [ext_resource type="TileSet" uid="uid://dcat3u3g55gm7" path="res://main/common/resources/water_layer_tileset.tres" id="2_3wgvo"]
+[ext_resource type="Texture2D" uid="uid://btxt0flxg3crl" path="res://main/assets/tilemaps/highlights/highlights.png" id="2_mye5w"]
+[ext_resource type="Script" uid="uid://3k2fvc0uk2v5" path="res://main/combat/highlighter.gd" id="2_qlb53"]
+[ext_resource type="Script" uid="uid://dgv4ir6eqfrg0" path="res://main/common/camera/game_camera.gd" id="2_s8fdc"]
 [ext_resource type="Script" uid="uid://bsbh8g1xb0g52" path="res://main/combat/maps/generators/objectives_generator.gd" id="2_squ3h"]
 [ext_resource type="Texture2D" uid="uid://dp64upvdbp5ov" path="res://main/assets/tilemaps/TerrainMap.png" id="3_sk6b8"]
 [ext_resource type="Script" uid="uid://dk44xidmasblc" path="res://main/combat/maps/generators/terrain_generator.gd" id="4_1kgkb"]
@@ -13,6 +16,7 @@
 [ext_resource type="Script" uid="uid://bcvw20hvq5d3a" path="res://main/combat/managers/battle_manager.gd" id="7_qlb53"]
 [ext_resource type="Script" uid="uid://curjdy0bpmhtw" path="res://main/combat/gui/gui_manager.gd" id="8_mye5w"]
 [ext_resource type="Texture2D" uid="uid://jrtlbkxbn7b7" path="res://main/assets/tilemaps/attack_nodes/attack_node1.png" id="13_mfkqn"]
+[ext_resource type="Script" uid="uid://ceur1c72sgg7g" path="res://main/combat/controllers/player_input_controller.gd" id="14_vovdd"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_fo7si"]
 texture = ExtResource("3_sk6b8")
@@ -560,6 +564,16 @@ terrain_set_0/terrain_0/name = "Terrain 0"
 terrain_set_0/terrain_0/color = Color(0.31757784, 0.2774168, 0.8299078, 1)
 sources/2 = SubResource("TileSetAtlasSource_ddw0r")
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_vovdd"]
+texture = ExtResource("2_mye5w")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_qlb53"]
+sources/0 = SubResource("TileSetAtlasSource_vovdd")
+tile_proxies/coords_level = [[1, Vector2i(0, 0)], [4, Vector2i(0, 0)], [2, Vector2i(0, 0)], [4, Vector2i(1, 0)], [3, Vector2i(0, 0)], [4, Vector2i(2, 0)]]
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mfkqn"]
 bg_color = Color(0, 0, 0, 0.48235294)
 border_width_left = 3
@@ -571,6 +585,18 @@ border_color = Color(0.03529412, 0.039215688, 0.078431375, 1)
 [node name="LevelManager" type="Node2D" unique_id=598185133]
 script = ExtResource("1_qb3jt")
 metadata/_custom_type_script = "uid://bponlaoxdh3ei"
+
+[node name="GameCamera" type="Camera2D" parent="." unique_id=1087884560]
+limit_left = 0
+limit_top = 0
+limit_right = 1280
+limit_bottom = 1440
+script = ExtResource("2_s8fdc")
+metadata/_custom_type_script = "uid://dgv4ir6eqfrg0"
+
+[node name="PlayerInputController" type="Node" parent="." unique_id=2044996270]
+script = ExtResource("14_vovdd")
+metadata/_custom_type_script = "uid://ceur1c72sgg7g"
 
 [node name="Maps" type="Node2D" parent="." unique_id=1323422228]
 
@@ -594,6 +620,10 @@ metadata/_custom_type_script = "uid://bsbh8g1xb0g52"
 tile_set = SubResource("TileSet_h4dt8")
 script = ExtResource("6_mfkqn")
 metadata/_custom_type_script = "uid://bsywc64uq5lk5"
+
+[node name="Highlighter" type="TileMapLayer" parent="." unique_id=1687665705]
+tile_set = SubResource("TileSet_qlb53")
+script = ExtResource("2_qlb53")
 
 [node name="BattleManager" type="Node2D" parent="." unique_id=95544580]
 script = ExtResource("7_qlb53")
