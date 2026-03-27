@@ -43,7 +43,7 @@ func _process(delta: float) -> void:
     _clamp_position()
     zoom = zoom.lerp(Vector2.ONE * _target_zoom, 8.0 * delta)
 
-func _input(event: InputEvent) -> void:
+func _unhandled_input(event: InputEvent) -> void:
     if not _can_move:
         return
     

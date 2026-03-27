@@ -40,26 +40,30 @@ func spawn_units(
     unit_owner: Unit.Owner,
     unit_type: Unit.Type,
     count: int = DEFAULT_SPAWN_COUNT,
-) -> void:
+) -> Array[Unit]:
     var spawn_points: Array = owner_data[unit_owner].spawn_points
     var tiles_needed: int = UNIT_TYPE_SETTINGS[unit_type].tiles_needed
+    var spawned_units: Array[Unit] = []
     for i in count:
         var pos := _get_spawn_position(spawn_points, tiles_needed)
-        spawn_unit(SCENES[unit_type], unit_owner, pos)
+        spawned_units.append(
+            spawn_unit(SCENES[unit_type], unit_owner, pos)
+        )
+    return spawned_units
 
 func spawn_unit(
     unit_scene: PackedScene,
     unit_owner: Unit.Owner,
     position: Vector2
 ) -> Unit:
-    var static_cfg: Dictionary  = UNIT_OWNER_SETTINGS[unit_owner]
+    var static_cfg: Dictionary = UNIT_OWNER_SETTINGS[unit_owner]
     var runtime_cfg: Dictionary = owner_data[unit_owner]
     # Unit creation
     var unit: Unit = unit_scene.instantiate()
     unit.global_position = position
     unit.path_finder = path_finding
     unit.set_collision_layer_value(static_cfg.layer, true)
-    unit.set_collision_mask_value(static_cfg.mask,   true)
+    unit.set_collision_mask_value(static_cfg.mask, true)
     unit.add_to_group(static_cfg.group)
     runtime_cfg.container.add_child(unit)
     path_finding.block_point(position)
