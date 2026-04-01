@@ -60,6 +60,7 @@ func spawn_unit(
     var runtime_cfg: Dictionary = owner_data[unit_owner]
     # Unit creation
     var unit: Unit = unit_scene.instantiate()
+    unit.unit_owner = unit_owner
     unit.global_position = position
     unit.path_finder = path_finding
     unit.set_collision_layer_value(static_cfg.layer, true)

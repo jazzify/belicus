@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bponlaoxdh3ei" path="res://main/combat/level_manager.gd" id="1_qb3jt"]
 [ext_resource type="Script" uid="uid://b2naqvroj1qwv" path="res://main/tactical/maps/water_map.gd" id="2_1kgkb"]
 [ext_resource type="TileSet" uid="uid://dcat3u3g55gm7" path="res://main/common/resources/water_layer_tileset.tres" id="2_3wgvo"]
+[ext_resource type="Script" uid="uid://csfwyh5bb8ol6" path="res://main/combat/managers/battle_manager.gd" id="2_5ypss"]
 [ext_resource type="Texture2D" uid="uid://btxt0flxg3crl" path="res://main/assets/tilemaps/highlights/highlights.png" id="2_mye5w"]
 [ext_resource type="Script" uid="uid://3k2fvc0uk2v5" path="res://main/combat/highlighter.gd" id="2_qlb53"]
 [ext_resource type="Script" uid="uid://bsbh8g1xb0g52" path="res://main/combat/maps/generators/objectives_generator.gd" id="2_squ3h"]
@@ -13,7 +14,7 @@
 [ext_resource type="Texture2D" uid="uid://bfjwngv8ou2hf" path="res://main/assets/tilemaps/obstacles/exterior.png" id="5_3wgvo"]
 [ext_resource type="Texture2D" uid="uid://dia3qhs5b6mkc" path="res://main/assets/tilemaps/obstacles/walls_floor.png" id="5_sk6b8"]
 [ext_resource type="Script" uid="uid://bsywc64uq5lk5" path="res://main/combat/maps/generators/obstacles_generator.gd" id="6_mfkqn"]
-[ext_resource type="Script" uid="uid://bcvw20hvq5d3a" path="res://main/combat/managers/battle_manager.gd" id="7_qlb53"]
+[ext_resource type="Script" uid="uid://bcvw20hvq5d3a" path="res://main/combat/managers/units_manager.gd" id="7_qlb53"]
 [ext_resource type="Script" uid="uid://curjdy0bpmhtw" path="res://main/combat/gui/gui_manager.gd" id="8_mye5w"]
 [ext_resource type="Texture2D" uid="uid://jrtlbkxbn7b7" path="res://main/assets/tilemaps/attack_nodes/attack_node1.png" id="13_mfkqn"]
 [ext_resource type="Script" uid="uid://ceur1c72sgg7g" path="res://main/combat/controllers/player_input_controller.gd" id="14_vovdd"]
@@ -567,8 +568,11 @@ sources/2 = SubResource("TileSetAtlasSource_ddw0r")
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_vovdd"]
 texture = ExtResource("2_mye5w")
 0:0/0 = 0
+0:0/0/modulate = Color(0.7882353, 0.7882353, 0.7882353, 0.9019608)
 1:0/0 = 0
+1:0/0/modulate = Color(0.7882353, 0.7882353, 0.7882353, 0.9019608)
 2:0/0 = 0
+2:0/0/modulate = Color(0.7882353, 0.7882353, 0.7882353, 0.9019608)
 
 [sub_resource type="TileSet" id="TileSet_qlb53"]
 sources/0 = SubResource("TileSetAtlasSource_vovdd")
@@ -585,6 +589,10 @@ border_color = Color(0.03529412, 0.039215688, 0.078431375, 1)
 [node name="LevelManager" type="Node2D" unique_id=598185133]
 script = ExtResource("1_qb3jt")
 metadata/_custom_type_script = "uid://bponlaoxdh3ei"
+
+[node name="BattleManager" type="Node2D" parent="." unique_id=1617647122]
+script = ExtResource("2_5ypss")
+metadata/_custom_type_script = "uid://csfwyh5bb8ol6"
 
 [node name="PlayerInputController" type="Node" parent="." unique_id=2044996270]
 script = ExtResource("14_vovdd")
@@ -625,13 +633,13 @@ metadata/_custom_type_script = "uid://bsywc64uq5lk5"
 tile_set = SubResource("TileSet_qlb53")
 script = ExtResource("2_qlb53")
 
-[node name="BattleManager" type="Node2D" parent="." unique_id=95544580]
+[node name="UnitsManager" type="Node2D" parent="." unique_id=95544580]
 script = ExtResource("7_qlb53")
 metadata/_custom_type_script = "uid://bcvw20hvq5d3a"
 
-[node name="PlayerUnits" type="Node" parent="BattleManager" unique_id=33449085]
+[node name="PlayerUnits" type="Node" parent="UnitsManager" unique_id=33449085]
 
-[node name="AIUnits" type="Node" parent="BattleManager" unique_id=190990544]
+[node name="AIUnits" type="Node" parent="UnitsManager" unique_id=190990544]
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=517802877]
 

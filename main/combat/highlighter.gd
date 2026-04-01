@@ -1,14 +1,23 @@
-class_name Highlighter
-extends TileMapLayer
+class_name Highlighter extends TileMapLayer
 
-# Atlas coords — set these to match your tileset
-const TILE_HOVER := Vector2i(2, 0)
-const TILE_MOVEMENT := Vector2i(1, 0)
-const TILE_ATTACK := Vector2i(0, 0)
+enum TYPE {
+    HOVER,
+    SELECT,
+    MOVE,
+    ATTACK,
+}
+
+const ATLAS_COORDS: Dictionary[TYPE, Vector2i] = {
+    TYPE.HOVER: Vector2i(2, 0),
+    TYPE.SELECT: Vector2i(2, 0),
+    TYPE.MOVE: Vector2i(1, 0),
+    TYPE.ATTACK: Vector2i(0, 0),
+}
 
 var _hover_cell: Vector2i = Vector2i(-9999, -9999)
-# Each set stores cells by highlight type so they don't stomp each other
 var _persisted: Dictionary = {}  # Vector2i -> Vector2i (atlas coord)
+var _unique: Vector2i
+
 
 func _process(_delta: float) -> void:
     var cell = local_to_map(to_local(get_global_mouse_position()))
@@ -24,32 +33,37 @@ func _move_hover(cell: Vector2i) -> void:
     _hover_cell = cell
     # Don't draw hover on top of persisted highlights
     if not _persisted.has(cell):
-        set_cell(cell, 0, TILE_HOVER)
+        set_cell(cell, 0, ATLAS_COORDS[TYPE.HOVER])
 
-# --- Public API ---
+# Public API
 func show_movement_range(cells: Array[Vector2i]) -> void:
     for cell in cells:
-        _persist(cell, TILE_MOVEMENT)
+        _persist(cell, TYPE.MOVE)
 
 func show_attack_range(cells: Array[Vector2i]) -> void:
     for cell in cells:
-        _persist(cell, TILE_ATTACK)
+        _persist(cell, TYPE.ATTACK)
 
 func clear_all() -> void:
     for cell in _persisted.keys():
         erase_cell(cell)
     _persisted.clear()
 
-func clear_type(atlas_coord: Vector2i) -> void:
-    for cell in _persisted.keys():
-        if _persisted[cell] == atlas_coord:
-            erase_cell(cell)
-            _persisted.erase(cell)
+func select_unique(cell: Vector2i, type: TYPE):
+    clear_cell(_unique)
+    _persist(cell, type)
+    _unique = cell
 
-# --- Internals ---
-func _persist(cell: Vector2i, atlas_coord: Vector2i) -> void:
-    _persisted[cell] = atlas_coord
-    set_cell(cell, 0, atlas_coord)
+func clear_cell(cell: Vector2i) -> void:
+    if _persisted.get(cell, null):
+        erase_cell(cell)
+        _persisted.erase(cell)
+
+# Internals
+func _persist(cell: Vector2i, type: TYPE) -> void:
+    var coords = ATLAS_COORDS[type]
+    _persisted[cell] = coords
+    set_cell(cell, 0, coords)
 
 func _get_radius_cells(center: Vector2i, radius: int) -> Array[Vector2i]:
     var result: Array[Vector2i] = []

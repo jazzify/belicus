@@ -7,11 +7,10 @@ class_name LevelManager extends Node2D
 @onready var base_layer: MapLayerGenerator = $Maps/Base
 @onready var objectives_layer: ObjectivesGenerator = $Maps/Objectives
 @onready var obstacles_layer: ObstaclesGenerator = $Maps/Obstacles
-
 # Managers and unit containers
 @onready var battle_manager: BattleManager = $BattleManager
-@onready var player_container: Node = $BattleManager/PlayerUnits
-@onready var ai_container: Node = $BattleManager/AIUnits
+@onready var player_container: Node = $UnitsManager/PlayerUnits
+@onready var ai_container: Node = $UnitsManager/AIUnits
 # Systems
 @onready var path_finding_system: PathFindingSystem = PathFindingSystem.new() 
 
@@ -32,8 +31,6 @@ func start_level() -> void:
     path_finding_system.init_from_map(map)
     var scenario_data: Dictionary = _build_scenario_data()
     battle_manager.start_battle(path_finding_system, scenario_data)
-    EventBus.combat_started.emit(scenario_data)
-
 
 func end_level(is_victory: bool) -> void:
     var rewards: Dictionary[String, int] = _calculate_rewards(is_victory)
