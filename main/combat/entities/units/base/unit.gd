@@ -2,7 +2,6 @@
 class_name Unit extends CharacterBody2D
 
 signal death(Unit)
-signal selected(Unit)
 
 enum Owner { PLAYER, AI }
 enum Type { RIFLEMAN }

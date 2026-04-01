@@ -2,12 +2,15 @@ class_name LevelManager extends Node2D
 
 @export var game_node: GameNode
 
+# Controllers
+@onready var player_input_controller: PlayerInputController = $PlayerInputController
 # Map layers
 @onready var water_layer: WaterMapLayer = $Maps/Water
 @onready var base_layer: MapLayerGenerator = $Maps/Base
 @onready var objectives_layer: ObjectivesGenerator = $Maps/Objectives
 @onready var obstacles_layer: ObstaclesGenerator = $Maps/Obstacles
 # Managers and unit containers
+@onready var combat_camera: CombatCamera = $CombatCamera
 @onready var battle_manager: BattleManager = $BattleManager
 @onready var player_container: Node = $UnitsManager/PlayerUnits
 @onready var ai_container: Node = $UnitsManager/AIUnits
@@ -23,6 +26,7 @@ func _ready() -> void:
     map_height = GameState.settings.tile_map_size.y
     tile_size = GameState.settings.TILE_SIZE
     EventBus.combat_ended.connect(end_level)
+    _setup_input_mappings()
     start_level()
 
 func start_level() -> void:
@@ -36,6 +40,14 @@ func end_level(is_victory: bool) -> void:
     var rewards: Dictionary[String, int] = _calculate_rewards(is_victory)
     print(rewards)
     queue_free()
+
+func _setup_input_mappings():
+    player_input_controller.mouse_wheel_move.connect(
+        combat_camera.handle_mouse_wheel
+    )
+    player_input_controller.mouse_click_at.connect(
+        battle_manager._on_controller_click
+    )
 
 func _generate_map() -> void:
     # Water is decorative and covers a larger area than the playfield

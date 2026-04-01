@@ -6,8 +6,8 @@ class_name GameCamera extends Camera2D
 @export var acceleration: float
 @export var min_zoom: float
 @export var max_zoom: float
-var can_move: bool = true
 
+var can_move: bool = true
 var _target_zoom: float = 2.0
 
 @abstract
@@ -19,8 +19,8 @@ func focus_on(target_position: Vector2) -> void:
     # TODO: Add smoothness
     position = target_position
 
-func handle_mouse_wheel(event: InputEventMouseButton) -> void:
-    match event.button_index:
+func handle_mouse_wheel(button: MouseButton) -> void:
+    match button:
         MOUSE_BUTTON_WHEEL_UP:
             _target_zoom = clampf(
                 _target_zoom + 0.1,
