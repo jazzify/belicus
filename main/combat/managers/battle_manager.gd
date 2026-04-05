@@ -11,6 +11,7 @@ enum TURN_STATE {
 }
 
 # Managers
+@onready var map_manager: MapManager = $"../MapManager"
 @onready var units_manager: UnitsManager = $"../UnitsManager"
 @onready var highlighter: Highlighter = $"../Highlighter"
 var spawner: BattleSpawner
@@ -46,26 +47,32 @@ func _on_end_combat(victory: bool) -> void:
 func _on_end_turn() -> void:
     print("End turn")
 
-func _on_controller_click(pos: Vector2i):
-    var unit: Unit = units_manager.get_unit_at_point(pos)
-    if not unit:
-        current_state = TURN_STATE.NULL
-        highlighter.clear_all()
-        return
-
+func _on_controller_click(pos: Vector2):
+    var map_pos = pfs.get_map_from_local(pos)
+    var unit: Unit = units_manager.get_unit_at_point(map_pos)
     match current_state:
         TURN_STATE.NULL:
             _select_unit(unit)
-            current_state = TURN_STATE.SELECT
         TURN_STATE.SELECT:
-            # TODO: Move unit and transition to MOVE
-            _select_unit(unit)
+            if unit:
+                _select_unit(unit)
+            _move_selected_unit(map_pos)
+
+func _update_state(new_state: TURN_STATE):
+    if current_state == new_state:
+        return
+    current_state = new_state
 
 func _select_unit(unit: Unit):
+    if not unit:
+        _update_state(TURN_STATE.NULL)
+        highlighter.clear_all()
+        return
     if unit.unit_owner == Unit.Owner.PLAYER:
         selected_unit = unit
         _show_movement_cells(unit)
         highlighter.select_unique(unit.grid_position, Highlighter.TYPE.SELECT)
+        _update_state(TURN_STATE.SELECT)
 
 func _show_movement_cells(unit: Unit):
     var _cells = _get_cells_in_range(
@@ -83,3 +90,14 @@ func _get_cells_in_range(origin: Vector2i, cells_range: int) -> Array[Vector2i]:
             if abs(x) + abs(y) <= cells_range:
                 cells.append(origin + Vector2i(x, y))
     return cells
+
+func _move_selected_unit(pos: Vector2i):
+    var move_path = pfs.calculate_path(selected_unit.grid_position, pos)
+    move_path = move_path.slice(0, selected_unit.stats.current_move_points)
+    if move_path:
+        pfs.unblock_point(selected_unit.grid_position)
+        highlighter.show_movement_range(move_path)
+        units_manager.set_unit_at_point(move_path[-1], selected_unit)
+        selected_unit.position = pfs.get_local_from_map(move_path[-1])
+        pfs.block_point(pfs.get_local_from_map(move_path[-1]))
+        _update_state(TURN_STATE.NULL)
