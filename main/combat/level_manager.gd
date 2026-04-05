@@ -56,19 +56,13 @@ func _build_scenario_data() -> Dictionary:
     return {
         "player": {
             "container": player_container,
-            "spawn_points": _map_to_local(base_tiles[0]),
+            "spawn_points": path_finding_system.map_to_local(base_tiles[0]),
         },
         "ai": {
             "container": ai_container,
-            "spawn_points": _map_to_local(base_tiles[1]),
+            "spawn_points": path_finding_system.map_to_local(base_tiles[1]),
         },
     }
-
-func _map_to_local(tile_positions: Array[Vector2i]) -> Array[Vector2]:
-    var result: Array[Vector2] = []
-    for pos in tile_positions:
-        result.append(base_layer.map_to_local(pos))
-    return result
 
 func _calculate_rewards(victory: bool) -> Dictionary[String, int]:
     if not victory:

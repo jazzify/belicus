@@ -20,16 +20,34 @@ func is_point_solid(point: Vector2, is_local: bool = false) -> bool:
 func block_point(point: Vector2) -> void:
     _astar.set_point_solid(_terrain.local_to_map(point), true)
 
-func unblock_point(point: Vector2) -> void:
-    _astar.set_point_solid(_terrain.local_to_map(point), false)
+func unblock_point(point: Vector2i) -> void:
+    _astar.set_point_solid(point, false)
 
-func calculate_path(from: Vector2, to: Vector2) -> PackedVector2Array:
-    return _astar.get_point_path(from, to, false)
+func calculate_path(from: Vector2i, to: Vector2i) -> PackedVector2Array:
+    unblock_point(from)
+    var path = local_to_map(_astar.get_point_path(from, to, false))
+    block_point(from)
+    return path
+
+func get_local_from_map(map: Vector2i) -> Vector2:
+    return _terrain.map_to_local(map)
 
 func get_map_from_local(local: Vector2) -> Vector2i:
     return _terrain.local_to_map(local)
 
-func _setup_astar(map: GeneratedMap) -> AStarGrid2D:
+func map_to_local(tile_positions: Array[Vector2i]) -> Array[Vector2]:
+    var result: Array[Vector2] = []
+    for pos in tile_positions:
+        result.append(_terrain.map_to_local(pos))
+    return result
+
+func local_to_map(tile_positions: Array[Vector2]) -> Array[Vector2i]:
+    var result: Array[Vector2i] = []
+    for pos in tile_positions:
+        result.append(_terrain.local_to_map(pos))
+    return result
+
+func _setup_astar(map: GeneratedMap):
     var cell_size: Vector2 = Vector2(
         GameState.settings.TILE_SIZE, 
         GameState.settings.TILE_SIZE
@@ -47,4 +65,3 @@ func _setup_astar(map: GeneratedMap) -> AStarGrid2D:
         # TODO: Rough terrain costs more movement points to enter
         #if terrain == TerrainType.ROUGH:
             #_astar.set_point_weight_scale(cell, 2.0)
-    return _astar
