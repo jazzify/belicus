@@ -12,6 +12,7 @@
 [ext_resource type="Script" uid="uid://dk44xidmasblc" path="res://main/combat/maps/generators/terrain_generator.gd" id="4_1kgkb"]
 [ext_resource type="PackedScene" uid="uid://bgsaimgcw8soc" path="res://main/combat/entities/objectives/bases/objective.tscn" id="4_squ3h"]
 [ext_resource type="Texture2D" uid="uid://bfjwngv8ou2hf" path="res://main/assets/tilemaps/obstacles/exterior.png" id="5_3wgvo"]
+[ext_resource type="Script" uid="uid://bhw4fxh4vlot1" path="res://main/combat/map_manager.gd" id="5_o4we6"]
 [ext_resource type="Texture2D" uid="uid://dia3qhs5b6mkc" path="res://main/assets/tilemaps/obstacles/walls_floor.png" id="5_sk6b8"]
 [ext_resource type="Script" uid="uid://bsywc64uq5lk5" path="res://main/combat/maps/generators/obstacles_generator.gd" id="6_mfkqn"]
 [ext_resource type="Script" uid="uid://bcvw20hvq5d3a" path="res://main/combat/managers/units_manager.gd" id="7_qlb53"]
@@ -594,7 +595,7 @@ metadata/_custom_type_script = "uid://bponlaoxdh3ei"
 script = ExtResource("2_5ypss")
 metadata/_custom_type_script = "uid://csfwyh5bb8ol6"
 
-[node name="PlayerInputController" type="Node" parent="." unique_id=2044996270]
+[node name="PlayerInputController" type="Node" parent="." unique_id=591551364]
 script = ExtResource("14_vovdd")
 metadata/_custom_type_script = "uid://ceur1c72sgg7g"
 
@@ -606,25 +607,27 @@ min_zoom = 1.0
 max_zoom = 2.0
 metadata/_custom_type_script = "uid://bi35ugpb3u04s"
 
-[node name="Maps" type="Node2D" parent="." unique_id=1323422228]
+[node name="MapManager" type="Node2D" parent="." unique_id=1117837140]
+script = ExtResource("5_o4we6")
+metadata/_custom_type_script = "uid://bhw4fxh4vlot1"
 
-[node name="Water" type="TileMapLayer" parent="Maps" unique_id=651639165]
+[node name="Water" type="TileMapLayer" parent="MapManager" unique_id=651639165]
 position = Vector2(-1000, -1000)
 tile_set = ExtResource("2_3wgvo")
 script = ExtResource("2_1kgkb")
 metadata/_custom_type_script = "uid://b2naqvroj1qwv"
 
-[node name="Base" type="TileMapLayer" parent="Maps" unique_id=562516571]
+[node name="Base" type="TileMapLayer" parent="MapManager" unique_id=562516571]
 tile_set = SubResource("TileSet_ddw0r")
 script = ExtResource("4_1kgkb")
 metadata/_custom_type_script = "uid://dk44xidmasblc"
 
-[node name="Objectives" type="TileMapLayer" parent="Maps" unique_id=190135352]
+[node name="Objectives" type="TileMapLayer" parent="MapManager" unique_id=190135352]
 tile_set = SubResource("TileSet_qb3jt")
 script = ExtResource("2_squ3h")
 metadata/_custom_type_script = "uid://bsbh8g1xb0g52"
 
-[node name="Obstacles" type="TileMapLayer" parent="Maps" unique_id=368180069]
+[node name="Obstacles" type="TileMapLayer" parent="MapManager" unique_id=368180069]
 tile_set = SubResource("TileSet_h4dt8")
 script = ExtResource("6_mfkqn")
 metadata/_custom_type_script = "uid://bsywc64uq5lk5"

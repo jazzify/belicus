@@ -42,7 +42,7 @@ func update_facing() -> void:
     if _frames_since_facing_update < 3:
         return
     face_dir(velocity.x)
-
+    
 func face_dir(dir: float) -> void:
     # ignore zero (no horizontal movement)
     var desired := signf(dir)

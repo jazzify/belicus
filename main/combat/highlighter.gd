@@ -18,7 +18,6 @@ var _hover_cell: Vector2i = Vector2i(-9999, -9999)
 var _persisted: Dictionary = {}  # Vector2i -> Vector2i (atlas coord)
 var _unique: Vector2i
 
-
 func _process(_delta: float) -> void:
     var cell = local_to_map(to_local(get_global_mouse_position()))
     if cell != _hover_cell:
@@ -37,6 +36,7 @@ func _move_hover(cell: Vector2i) -> void:
 
 # Public API
 func show_movement_range(cells: Array[Vector2i]) -> void:
+    clear_all()
     for cell in cells:
         _persist(cell, TYPE.MOVE)
 

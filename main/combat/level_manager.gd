@@ -4,14 +4,14 @@ class_name LevelManager extends Node2D
 
 # Controllers
 @onready var player_input_controller: PlayerInputController = $PlayerInputController
-# Map layers
-@onready var water_layer: WaterMapLayer = $Maps/Water
-@onready var base_layer: MapLayerGenerator = $Maps/Base
-@onready var objectives_layer: ObjectivesGenerator = $Maps/Objectives
-@onready var obstacles_layer: ObstaclesGenerator = $Maps/Obstacles
-# Managers and unit containers
+# Map
+@onready var map_manager: MapManager = $MapManager
+@onready var objectives_layer: ObjectivesGenerator = $MapManager/Objectives
+@onready var base_layer: TileMapLayer = $MapManager/Base
+# Combat
 @onready var combat_camera: CombatCamera = $CombatCamera
 @onready var battle_manager: BattleManager = $BattleManager
+# Containers
 @onready var player_container: Node = $UnitsManager/PlayerUnits
 @onready var ai_container: Node = $UnitsManager/AIUnits
 # Systems
@@ -30,8 +30,9 @@ func _ready() -> void:
     start_level()
 
 func start_level() -> void:
-    _generate_map()
-    var map = _setup_map()
+    var map: GeneratedMap = map_manager.generate_map(
+        map_width, map_height
+    )
     path_finding_system.init_from_map(map)
     var scenario_data: Dictionary = _build_scenario_data()
     battle_manager.start_battle(path_finding_system, scenario_data)
@@ -48,28 +49,6 @@ func _setup_input_mappings():
     player_input_controller.mouse_click_at.connect(
         battle_manager._on_controller_click
     )
-
-func _generate_map() -> void:
-    # Water is decorative and covers a larger area than the playfield
-    water_layer.generate_map(map_width * 3, map_height * 4)
-    # Objectives must come before obstacles so the obstacle generator
-    # can read the occupied footprints and leave them clear
-    base_layer.generate_map(map_width, map_height)
-    objectives_layer.generate_map(map_width, map_height)
-    obstacles_layer.generate_map(
-        map_width,
-        map_height, 
-        objectives_layer.get_objectives()
-    )
-
-func _setup_map() -> GeneratedMap:
-    var map = GeneratedMap.new()
-    map.width = map_width
-    map.height = map_height
-    map.base_layer = base_layer
-    map.objectives = objectives_layer.get_used_cells()
-    map.obstacles = obstacles_layer.get_used_cells()
-    return map
 
 func _build_scenario_data() -> Dictionary:
     var objectives: Dictionary[String, Dictionary] = objectives_layer.get_objectives()

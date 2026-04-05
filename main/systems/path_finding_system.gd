@@ -7,18 +7,25 @@ func init_from_map(map: GeneratedMap):
     _terrain = map.base_layer
     _setup_astar(map)
 
-func is_point_solid(point: Vector2) -> bool:
-    return _astar.is_point_solid(_terrain.local_to_map(point))
+func is_point_solid(point: Vector2, is_local: bool = false) -> bool:
+    var _point: Vector2i = point
+    if !is_local:
+        _point = _terrain.local_to_map(point)
+
+    if _astar.is_in_bounds(_point.x, _point.y):
+        return _astar.is_point_solid(_point)
+    else:
+        return true
 
 func block_point(point: Vector2) -> void:
     _astar.set_point_solid(_terrain.local_to_map(point), true)
 
 func unblock_point(point: Vector2) -> void:
     _astar.set_point_solid(_terrain.local_to_map(point), false)
-    
+
 func calculate_path(from: Vector2, to: Vector2) -> PackedVector2Array:
     return _astar.get_point_path(from, to, false)
-    
+
 func get_map_from_local(local: Vector2) -> Vector2i:
     return _terrain.local_to_map(local)
 
