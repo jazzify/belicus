@@ -8,9 +8,9 @@ enum TYPE {
 }
 
 const ATLAS_COORDS: Dictionary[TYPE, Vector2i] = {
-    TYPE.HOVER: Vector2i(2, 0),
-    TYPE.SELECT: Vector2i(2, 0),
-    TYPE.MOVE: Vector2i(1, 0),
+    TYPE.HOVER: Vector2i(1, 0),
+    TYPE.SELECT: Vector2i(1, 0),
+    TYPE.MOVE: Vector2i(2, 0),
     TYPE.ATTACK: Vector2i(0, 0),
 }
 
@@ -64,11 +64,3 @@ func _persist(cell: Vector2i, type: TYPE) -> void:
     var coords = ATLAS_COORDS[type]
     _persisted[cell] = coords
     set_cell(cell, 0, coords)
-
-func _get_radius_cells(center: Vector2i, radius: int) -> Array[Vector2i]:
-    var result: Array[Vector2i] = []
-    for x in range(-radius, radius + 1):
-        for y in range(-radius, radius + 1):
-            if abs(x) + abs(y) <= radius:  # manhattan diamond
-                result.append(center + Vector2i(x, y))
-    return result
