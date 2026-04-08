@@ -20,9 +20,6 @@ var grid_position: Vector2i = Vector2i.ZERO:
 # Systems
 var path_finder: PathFindingSystem
 
-var _frames_since_facing_update: int = 0
-var _moved_this_frame: bool = false
-
 func _ready() -> void:
     if stats:
         stats.initialize()
@@ -32,28 +29,24 @@ func _ready() -> void:
 @abstract
 func take_damage(amount: float, _attacker: Unit = null)
 
-func move(p_velocity: Vector2) -> void:
-    velocity = lerp(velocity, p_velocity, 0.2)
-    move_and_slide()
-    _moved_this_frame = true
+func move_to(path: Array[Vector2]) -> void:
+    if path.is_empty():
+        return
+    animation_player.play("run_right")
+    for point in path:
+        face_dir(point - global_position)
+        var tween = create_tween()
+        var duration = global_position.distance_to(point) / stats.base_speed
+        tween.set_trans(Tween.TRANS_SINE)
+        tween.set_ease(Tween.EASE_IN_OUT)
+        tween.tween_property(self, "global_position", point, duration)
+        await tween.finished
+    animation_player.play("idle_down")
 
-func update_facing() -> void:
-    _frames_since_facing_update += 1
-    if _frames_since_facing_update < 3:
+func face_dir(dir: Vector2) -> void:
+    if abs(dir.x) < 0.01:
         return
-    face_dir(velocity.x)
-    
-func face_dir(dir: float) -> void:
-    # ignore zero (no horizontal movement)
-    var desired := signf(dir)
-    if desired == 0.0:
-        return
-    # flip_h = true means facing left
-    var should_flip := desired < 0.0
-    if sprite.flip_h == should_flip:
-        return
-    sprite.flip_h = should_flip
-    _frames_since_facing_update = 0
+    sprite.flip_h = dir.x < 0
 
 func kill():
     animation_player.play("die_right")

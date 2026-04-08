@@ -47,6 +47,43 @@ func local_to_map(tile_positions: Array[Vector2]) -> Array[Vector2i]:
         result.append(_terrain.local_to_map(pos))
     return result
 
+func get_cells_in_range(origin: Vector2i, move_points: int) -> Array[Vector2i]:
+    var visited: Dictionary[Vector2i, int] = {}
+    var queue: Array = [{"cell": origin, "cost": 0}]
+    visited[origin] = 0
+    while not queue.is_empty():
+        var current = queue.pop_front()
+        for neighbor in _get_neighbors(current.cell):
+            var new_cost: int = current.cost + _get_move_cost(neighbor)
+            if new_cost >= move_points:
+                continue
+            if is_point_solid(neighbor, true):
+                continue
+            if visited.has(neighbor):
+                continue
+            visited[neighbor] = new_cost
+            queue.append({"cell": neighbor, "cost": new_cost})
+    visited.erase(origin)
+    return visited.keys()
+
+func _get_neighbors(cell: Vector2i) -> Array[Vector2i]:
+    return [
+        # Cardinal
+        cell + Vector2i(1, 0),
+        cell + Vector2i(-1, 0),
+        cell + Vector2i(0, 1),
+        cell + Vector2i(0, -1),
+        # Diagonal
+        cell + Vector2i(1, 1),
+        cell + Vector2i(-1, 1),
+        cell + Vector2i(1, -1),
+        cell + Vector2i(-1, -1),
+    ]
+
+func _get_move_cost(_cell: Vector2i) -> int:
+    # TODO: adjust - return terrain weight
+    return 1
+
 func _setup_astar(map: GeneratedMap):
     var cell_size: Vector2 = Vector2(
         GameState.settings.TILE_SIZE, 
@@ -58,7 +95,7 @@ func _setup_astar(map: GeneratedMap):
     _astar.offset = cell_size / 2.0
     _astar.default_estimate_heuristic = AStarGrid2D.HEURISTIC_CHEBYSHEV
     _astar.default_compute_heuristic = AStarGrid2D.HEURISTIC_CHEBYSHEV
-    _astar.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_NEVER
+    _astar.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_AT_LEAST_ONE_WALKABLE
     _astar.update()
     for cell in map.obstacles:
         _astar.set_point_solid(cell)

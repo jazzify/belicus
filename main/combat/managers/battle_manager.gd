@@ -75,22 +75,12 @@ func _select_unit(unit: Unit):
         _update_state(TURN_STATE.SELECT)
 
 func _show_movement_cells(unit: Unit):
-    var _cells = _get_cells_in_range(
+    var _cells = pfs.get_cells_in_range(
         unit.grid_position,
         unit.stats.current_move_points
     )
     highlighter.show_movement_range(_cells)
     
-func _get_cells_in_range(origin: Vector2i, cells_range: int) -> Array[Vector2i]:
-    var cells: Array[Vector2i] = []
-    for x in range(-cells_range, cells_range + 1):
-        for y in range(-cells_range, cells_range + 1):
-            if pfs.is_point_solid(origin + Vector2i(x, y), true):
-                continue
-            if abs(x) + abs(y) <= cells_range:
-                cells.append(origin + Vector2i(x, y))
-    return cells
-
 func _move_selected_unit(pos: Vector2i):
     var move_path = pfs.calculate_path(selected_unit.grid_position, pos)
     move_path = move_path.slice(0, selected_unit.stats.current_move_points)
@@ -98,6 +88,6 @@ func _move_selected_unit(pos: Vector2i):
         pfs.unblock_point(selected_unit.grid_position)
         highlighter.show_movement_range(move_path)
         units_manager.set_unit_at_point(move_path[-1], selected_unit)
-        selected_unit.position = pfs.get_local_from_map(move_path[-1])
+        selected_unit.move_to(pfs.map_to_local(move_path))
         pfs.block_point(pfs.get_local_from_map(move_path[-1]))
         _update_state(TURN_STATE.NULL)
