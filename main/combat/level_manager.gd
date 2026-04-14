@@ -3,8 +3,9 @@ class_name LevelManager extends Node2D
 @export var game_node: GameNode
 
 # Controllers
-@onready var player_input_controller: PlayerInputController = $PlayerInputController
+@onready var player_input_controller: PlayerInputController = $BattleManager/PlayerInputController
 # Map
+@onready var highlighter: Highlighter = $MapManager/Highlighter
 @onready var map_manager: MapManager = $MapManager
 @onready var objectives_layer: ObjectivesGenerator = $MapManager/Objectives
 @onready var base_layer: TileMapLayer = $MapManager/Base
@@ -15,7 +16,7 @@ class_name LevelManager extends Node2D
 @onready var player_container: Node = $UnitsManager/PlayerUnits
 @onready var ai_container: Node = $UnitsManager/AIUnits
 # Systems
-@onready var path_finding_system: PathFindingSystem = PathFindingSystem.new() 
+@onready var pfs: PathFindingSystem = $PathFindingSystem
 
 var map_width: int
 var map_height: int
@@ -33,9 +34,9 @@ func start_level() -> void:
     var map: GeneratedMap = map_manager.generate_map(
         map_width, map_height
     )
-    path_finding_system.init_from_map(map)
+    pfs.init_from_map(map)
     var scenario_data: Dictionary = _build_scenario_data()
-    battle_manager.start_battle(path_finding_system, scenario_data)
+    battle_manager.start_battle(scenario_data)
 
 func end_level(is_victory: bool) -> void:
     var rewards: Dictionary[String, int] = _calculate_rewards(is_victory)
@@ -44,10 +45,13 @@ func end_level(is_victory: bool) -> void:
 
 func _setup_input_mappings():
     player_input_controller.mouse_wheel_move.connect(
-        combat_camera.handle_mouse_wheel
+        combat_camera.handle_mouse_wheel,
     )
     player_input_controller.mouse_click_at.connect(
         battle_manager._on_controller_click
+    )
+    player_input_controller.mouse_move_at.connect(
+        battle_manager._on_controller_hover
     )
 
 func _build_scenario_data() -> Dictionary:
@@ -56,11 +60,11 @@ func _build_scenario_data() -> Dictionary:
     return {
         "player": {
             "container": player_container,
-            "spawn_points": path_finding_system.map_to_local(base_tiles[0]),
+            "spawn_points": pfs.map_to_local(base_tiles[0]),
         },
         "ai": {
             "container": ai_container,
-            "spawn_points": path_finding_system.map_to_local(base_tiles[1]),
+            "spawn_points": pfs.map_to_local(base_tiles[1]),
         },
     }
 
