@@ -62,12 +62,11 @@ func spawn_unit(
     var unit: Unit = unit_scene.instantiate()
     unit.unit_owner = unit_owner
     unit.global_position = position
-    unit.path_finder = path_finding
+    unit.pfs = path_finding
     unit.set_collision_layer_value(static_cfg.layer, true)
     unit.set_collision_mask_value(static_cfg.mask, true)
     unit.add_to_group(static_cfg.group)
     runtime_cfg.container.add_child(unit)
-    path_finding.block_point(position)
     return unit
 
 func _get_spawn_position(spawn_points: Array, tiles_needed: int) -> Vector2:
@@ -77,6 +76,5 @@ func _get_spawn_position(spawn_points: Array, tiles_needed: int) -> Vector2:
         for point: Vector2 in spawn_points:
             if not path_finding.is_point_solid(point):
                 return point
-
     # Fallback: return first point if no free tile found
     return spawn_points[0]
