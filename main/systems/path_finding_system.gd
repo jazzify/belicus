@@ -1,4 +1,4 @@
-class_name PathFindingSystem extends Object
+class_name PathFindingSystem extends Node
 
 var _astar: AStarGrid2D
 var _terrain: TileMapLayer
@@ -11,14 +11,16 @@ func is_point_solid(point: Vector2, is_local: bool = false) -> bool:
     var _point: Vector2i = point
     if !is_local:
         _point = _terrain.local_to_map(point)
-
-    if _astar.is_in_bounds(_point.x, _point.y):
-        return _astar.is_point_solid(_point)
-    else:
+    if !_astar.is_in_bounds(_point.x, _point.y):
         return true
+    return _astar.is_point_solid(_point)
 
-func block_point(point: Vector2) -> void:
-    _astar.set_point_solid(_terrain.local_to_map(point), true)
+func is_in_bounds(point: Vector2):
+    var _point = _terrain.local_to_map(point)
+    return _astar.is_in_bounds(_point.x, _point.y)
+
+func block_point(point: Vector2i) -> void:
+    _astar.set_point_solid(point, true)
 
 func unblock_point(point: Vector2i) -> void:
     _astar.set_point_solid(point, false)
