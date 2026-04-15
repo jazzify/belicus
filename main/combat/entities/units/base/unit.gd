@@ -31,8 +31,6 @@ func setup_components()
 func take_damage(amount: float, _attacker: Unit = null)
 
 func move_to(path: Array[Vector2]) -> void:
-    if stats.current_move_points <= 0:
-        return
     pfs.unblock_point(grid_position)
     for point in path:
         animation_player.play("run_right")
@@ -46,6 +44,12 @@ func move_to(path: Array[Vector2]) -> void:
         stats.current_move_points -= 1
     pfs.block_point(grid_position)
     animation_player.play("idle_down")
+    
+func get_reachable_cells() -> Array[Vector2i]:
+    return pfs.get_cells_in_range(
+        grid_position,
+        stats.current_move_points + 1
+    )
 
 func face_dir(dir: Vector2) -> void:
     if abs(dir.x) < 0.01:
